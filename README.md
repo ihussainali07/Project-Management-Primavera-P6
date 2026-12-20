@@ -1,6 +1,6 @@
 # Primavera P6 Project Management – Automated 3D Object Scanning & Reconstruction System
 
-![AOSRS project overview](assets/project overview.png)
+![AOSRS project overview](project_overview.png)
 
 This repository contains the project-management planning and analysis files for an **Automated 3D Object Scanning & Reconstruction System (AOSRS)**. The project is modelled in **Oracle Primavera P6** and supported by Excel dashboards and an executive PowerPoint review.
 
