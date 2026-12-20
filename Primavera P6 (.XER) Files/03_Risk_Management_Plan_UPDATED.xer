@@ -1,0 +1,984 @@
+ERMHDR	19.12	2026-11-17	Project	admin	admin	PMDB	Project Management	USD
+%T	CURRTYPE
+%F	curr_id	decimal_digit_cnt	curr_symbol	decimal_symbol	digit_group_symbol	pos_curr_fmt_type	neg_curr_fmt_type	curr_type	curr_short_name	group_digit_cnt	base_exch_rate
+%R	1	2	$	.	,	#1.1	(#1.1)	US Dollar	USD	3	1
+%T	MEMOTYPE
+%F	memo_type_id	seq_num	memo_type
+%R	1	1	Notes
+%T	UDFTYPE
+%F	udf_type_id	table_name	udf_type_name	udf_type_label	logical_data_type	super_flag	indicator_expression	summary_method	export_flag
+%R	360001	TASK	Risk category	Risk category	FT_TEXT	N			Y
+%R	360002	TASK	Strategy	Strategy	FT_TEXT	N			Y
+%R	360003	TASK	Risk owner	Risk owner	FT_TEXT	N			Y
+%R	360004	TASK	Risk class (L/M/H/C)	Risk class (L/M/H/C)	FT_TEXT	N			Y
+%R	360005	TASK	Status	Status	FT_TEXT	N			Y
+%R	360006	TASK	Trigger	Trigger	FT_TEXT	N			Y
+%R	360007	TASK	Mitigation	Mitigation	FT_TEXT	N			Y
+%R	360008	TASK	Contingency plan	Contingency plan	FT_TEXT	N			Y
+%R	360009	TASK	Probability (1-5)	Probability (1-5)	FT_FLOAT	N			Y
+%R	360010	TASK	Impact (1-5)	Impact (1-5)	FT_FLOAT	N			Y
+%R	360011	TASK	Score = P x I	Score = P x I	FT_FLOAT	N			Y
+%R	360012	TASK	EMV (Rs) = prob% x cost impact	EMV (Rs) = prob% x cost impact	FT_MONEY	N			Y
+%R	360013	TASK	Risk ID	Risk ID	FT_TEXT	N			Y
+%R	360014	TASK	Probability %	Probability %	FT_FLOAT	N			Y
+%R	360015	TASK	Cost impact (Rs)	Cost impact (Rs)	FT_MONEY	N			Y
+%R	360016	TASK	Residual probability (1-5)	Residual probability (1-5)	FT_FLOAT	N			Y
+%R	360017	TASK	Residual impact (1-5)	Residual impact (1-5)	FT_FLOAT	N			Y
+%R	360018	TASK	Residual score	Residual score	FT_FLOAT	N			Y
+%R	360019	TASK	Risk proximity	Risk proximity	FT_TEXT	N			Y
+%R	360020	TASK	RACI - Responsible	RACI - Responsible	FT_TEXT	N			Y
+%R	360021	TASK	RACI - Accountable	RACI - Accountable	FT_TEXT	N			Y
+%R	360022	TASK	RACI - Consulted	RACI - Consulted	FT_TEXT	N			Y
+%R	360023	TASK	RACI - Informed	RACI - Informed	FT_TEXT	N			Y
+%T	CALENDAR
+%F	clndr_id	default_flag	clndr_name	proj_id	base_clndr_id	last_chng_date	clndr_type	day_hr_cnt	week_hr_cnt	month_hr_cnt	year_hr_cnt	rsrc_private	clndr_data
+%R	300001	Y	FYP Mon-Fri 8h (FYP-RISK)	300001		2026-11-17	CA_Project	8	40	172	2064	N	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||3()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||4()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||5()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||6()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||7()())))(0||Exceptions()((0||0(d|46381)())(0||1(d|46423)())(0||2(d|46469)())))))
+%T	PROJECT
+%F	proj_id	fy_start_month_num	rsrc_self_add_flag	allow_complete_flag	rsrc_multi_assign_flag	checkout_flag	project_flag	step_complete_flag	cost_qty_recalc_flag	batch_sum_flag	name_sep_char	def_complete_pct_type	proj_short_name	clndr_id	task_code_base	task_code_step	priority_num	wbs_max_sum_level	strgy_priority_num	critical_drtn_hr_cnt	def_cost_per_qty	last_recalc_date	plan_start_date	scd_end_date	add_date	def_duration_type	task_code_prefix	def_qty_type	add_act_remain_flag	act_this_per_link_flag	def_task_type	act_pct_link_flag	critical_path_type	def_rollup_dates_flag	use_project_baseline_flag	rem_target_link_flag	reset_planned_flag	allow_neg_act_flag	sum_assign_level	export_flag	guid	orig_proj_id	source_proj_id	base_type_id	sum_base_proj_id	loaded_scope_level	baselines_to_export
+%R	300001	1	Y	Y	Y	N	Y	N	N	Y	.	CP_Drtn	FYP-RISK	300001	1000	10	500	0	500	0	0	2026-12-10 08:00	2026-12-10 08:00	2027-05-10 17:00	2026-11-05 08:00	DT_FixedDrtn	A	QT_Hour	N	Y	TT_Task	Y	CT_TotFloat	N	N	Y	N	N	SL_Taskrsrc	Y	3QZ8ZVvpKwF_XWn_4Y04iw					7	
+%T	PROJWBS
+%F	wbs_id	proj_id	seq_num	est_wt	proj_node_flag	sum_data_flag	status_code	wbs_short_name	wbs_name	parent_wbs_id	ev_user_pct	ev_etc_user_value	orig_cost	indep_remain_total_cost	indep_remain_work_qty	ev_compute_type	ev_etc_compute_type
+%R	301000	300001	10	1	Y	Y	WS_Open	FYP-RISK	Risk Management Plan - 25-item risk register linked to schedule		6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301001	300001	20	1	N	Y	WS_Open	1	R01 [High 16] COLMAP sparse registration fails on low-texture / reflective objects	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301004	300001	30	1	N	Y	WS_Open	2	R02 [High 12] Poisson mesh not watertight / non-manifold, so STL unprintable	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301007	300001	40	1	N	Y	WS_Open	3	R03 [Medium 9] Turntable wobble / vibration blurs images	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301010	300001	50	1	N	Y	WS_Open	4	R04 [Medium 6] Stepper driver overheating / electronics failure	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301013	300001	60	1	N	Y	WS_Open	5	R05 [High 12] Hardware platform migration (Arduino+webcam to Pi 5+Camera 3) causes delay	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301016	300001	70	1	N	Y	WS_Open	6	R06 [High 12] Component price rise / PKR depreciation / duties inflate cost	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301019	300001	80	1	N	Y	WS_Open	7	R07 [High 12] Supplier lead time delays (imported Pi 5 / Camera Module 3)	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301022	300001	90	1	N	Y	WS_Open	8	R08 [Medium 9] Bank loan rejected or delayed	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301025	300001	100	1	N	Y	WS_Open	9	R09 [Medium 8] Repayment burden after project end	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301028	300001	110	1	N	Y	WS_Open	10	R10 [Medium 9] Workstation compute / GPU limits slow dense reconstruction	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301031	300001	120	1	N	Y	WS_Open	11	R11 [High 10] Loss or corruption of datasets and code	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301034	300001	130	1	N	Y	WS_Open	12	R12 [High 12] Team member unavailable (illness, exam clash)	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301037	300001	140	1	N	Y	WS_Open	13	R13 [High 12] Scope creep during commercialization (Phase VI)	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301040	300001	150	1	N	Y	WS_Open	14	R14 [Medium 8] Load-shedding / power cut during long reconstruction or print	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301043	300001	160	1	N	Y	WS_Open	15	R15 [Medium 9] 3D printer failure / print defects (warping, jams)	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301046	300001	170	1	N	Y	WS_Open	16	R16 [Medium 6] Plastic waste and e-waste from failed prints and spares	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301049	300001	180	1	N	Y	WS_Open	17	R17 [Medium 8] Electrical / hot-end burn / ergonomic safety incidents	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301052	300001	190	1	N	Y	WS_Open	18	R18 [High 12] Dimensional accuracy below acceptance (photogrammetry error)	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301055	300001	200	1	N	Y	WS_Open	19	R19 [Medium 6] Supervisor / evaluator scheduling delays	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301058	300001	210	1	N	Y	WS_Open	20	R20 [High 12] Open-source licence obligations (e.g. AGPL components) limit commercialization	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301061	300001	220	1	N	Y	WS_Open	21	R21 [Medium 9] Software dependency / version breakage	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301064	300001	230	1	N	Y	WS_Open	22	R22 [Medium 9] Ambient light changes degrade image sets	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301067	300001	240	1	N	Y	WS_Open	23	R23 [Low 4] Summer heat (Faisalabad) affects electronics and filament	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301070	300001	250	1	N	Y	WS_Open	24	R24 [Medium 6] OPPORTUNITY: industry partner provides test objects / sponsorship / pilot	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	301073	300001	260	1	N	Y	WS_Open	25	R25 [Critical 20] FYP-I T5 integration slip (29% complete, sparse registration/exit code 2) delays F	301000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%T	ACTVTYPE
+%F	actv_code_type_id	actv_short_len	seq_num	actv_code_type	proj_id	wbs_id	actv_code_type_scope
+%R	370001	20	10	Risk Category	300001		AS_Project
+%R	370002	20	20	Risk Class	300001		AS_Project
+%R	370003	20	30	Risk Strategy	300001		AS_Project
+%R	370004	20	40	Risk Status	300001		AS_Project
+%T	ACTVCODE
+%F	actv_code_id	parent_actv_code_id	actv_code_type_id	actv_code_name	short_name	seq_num	color	total_assignments
+%R	371001		370002	Low	Low	10	00B050	0
+%R	371002		370002	Medium	Medium	20	FFC000	0
+%R	371003		370002	High	High	30	ED7D31	0
+%R	371004		370002	Critical	Critical	40	C00000	0
+%R	371005		370001	Technical	Technical	50		0
+%R	371006		370003	Mitigate	Mitigate	60		0
+%R	371007		370004	Mitigating	Mitigating	70		0
+%R	371008		370004	Open	Open	80		0
+%R	371009		370004	Monitoring	Monitoring	90		0
+%R	371010		370001	Safety	Safety	100		0
+%R	371011		370001	Schedule	Schedule	110		0
+%R	371012		370003	Avoid	Avoid	120		0
+%R	371013		370001	Financial	Financial	130		0
+%R	371014		370001	Procurement	Procurement	140		0
+%R	371015		370003	Accept	Accept	150		0
+%R	371016		370001	Resource	Resource	160		0
+%R	371017		370003	Transfer	Transfer	170		0
+%R	371018		370001	Operational	Operational	180		0
+%R	371019		370001	Scope	Scope	190		0
+%R	371020		370001	Environmental	Environmental	200		0
+%R	371021		370001	External	External	210		0
+%R	371022		370001	Opportunity	Opportunity	220		0
+%R	371023		370003	Exploit	Exploit	230		0
+%T	TASK
+%F	task_id	proj_id	wbs_id	clndr_id	phys_complete_pct	rev_fdbk_flag	est_wt	lock_plan_flag	auto_compute_act_flag	complete_pct_type	task_type	duration_type	status_code	task_code	task_name	remain_drtn_hr_cnt	target_drtn_hr_cnt	target_work_qty	remain_work_qty	act_work_qty	cstr_date	cstr_type	act_start_date	act_end_date	early_start_date	early_end_date	restart_date	reend_date	target_start_date	target_end_date	priority_type
+%R	310002	300001	301001	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0002	Response action: Mitigation: matte-spray / texture and background-mask SOP (master WBS 17.11)	16	16	0	0	0					2027-01-04 08:00	2027-01-05 17:00	2027-01-04 08:00	2027-01-05 17:00	2027-01-04 08:00	2027-01-05 17:00	PT_Normal
+%R	310003	300001	301001	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0003	Trigger check: Registered images < 90 %	0	0	0	0	0					2027-01-05 17:00	2027-01-05 17:00	2027-01-05 17:00		2027-01-05 17:00	2027-01-05 17:00	PT_Normal
+%R	310005	300001	301004	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0005	Response action: Hole filling, noise removal and non-manifold repair (scripted, no GUI) (master WBS 12.2.1)	48	48	0	0	0					2027-02-03 08:00	2027-02-11 17:00	2027-02-03 08:00	2027-02-11 17:00	2027-02-03 08:00	2027-02-11 17:00	PT_Normal
+%R	310006	300001	301004	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0006	Trigger check: Validator fail	0	0	0	0	0					2027-02-11 17:00	2027-02-11 17:00	2027-02-11 17:00		2027-02-11 17:00	2027-02-11 17:00	PT_Normal
+%R	310008	300001	301007	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0008	Response action: Run duty-cycle stress test and log failures (master WBS 15.1.2)	64	64	0	0	0					2027-02-12 08:00	2027-02-23 17:00	2027-02-12 08:00	2027-02-23 17:00	2027-02-12 08:00	2027-02-23 17:00	PT_Normal
+%R	310009	300001	301007	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0009	Trigger check: Blur score above limit	0	0	0	0	0					2027-02-23 17:00	2027-02-23 17:00	2027-02-23 17:00		2027-02-23 17:00	2027-02-23 17:00	PT_Normal
+%R	310011	300001	301010	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0011	Response action: Mitigation: safety briefing and electrical/heat checklist (master WBS 17.10)	8	8	0	0	0					2027-01-04 08:00	2027-01-04 17:00	2027-01-04 08:00	2027-01-04 17:00	2027-01-04 08:00	2027-01-04 17:00	PT_Normal
+%R	310012	300001	301010	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0012	Trigger check: Driver temp alarm	0	0	0	0	0					2027-01-04 17:00	2027-01-04 17:00	2027-01-04 17:00		2027-01-04 17:00	2027-01-04 17:00	PT_Normal
+%R	310014	300001	301013	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0014	Response action: Decision gate G1: hardware platform (Arduino+webcam vs Raspberry Pi 5 + Camera Module 3) (master WBS 11	8	8	0	0	0					2026-12-15 08:00	2026-12-15 17:00	2026-12-15 08:00	2026-12-15 17:00	2026-12-15 08:00	2026-12-15 17:00	PT_Normal
+%R	310015	300001	301013	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0015	Trigger check: G1 not decided by 15-Dec	0	0	0	0	0					2026-12-15 17:00	2026-12-15 17:00	2026-12-15 17:00		2026-12-15 17:00	2026-12-15 17:00	PT_Normal
+%R	310017	300001	301016	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0017	Response action: Request quotations: electronics, filament, enclosure fabrication (master WBS 20.2)	32	32	0	0	0					2026-12-21 08:00	2026-12-24 17:00	2026-12-21 08:00	2026-12-24 17:00	2026-12-21 08:00	2026-12-24 17:00	PT_Normal
+%R	310018	300001	301016	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0018	Trigger check: Quote > +10 %	0	0	0	0	0					2026-12-24 17:00	2026-12-24 17:00	2026-12-24 17:00		2026-12-24 17:00	2026-12-24 17:00	PT_Normal
+%R	310020	300001	301019	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0020	Response action: Order and receive: Pi 5, Camera Module 3, PSU, belt set, turntable plate (master WBS 20.4)	80	80	0	0	0					2027-01-12 08:00	2027-01-25 17:00	2027-01-12 08:00	2027-01-25 17:00	2027-01-12 08:00	2027-01-25 17:00	PT_Normal
+%R	310021	300001	301019	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0021	Trigger check: No dispatch in 7 days	0	0	0	0	0					2027-01-25 17:00	2027-01-25 17:00	2027-01-25 17:00		2027-01-25 17:00	2027-01-25 17:00	PT_Normal
+%R	310023	300001	301022	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0023	Response action: Submit applications and bank appraisal (master WBS 20.8.4)	56	56	0	0	0					2026-12-30 08:00	2027-01-07 17:00	2026-12-30 08:00	2027-01-07 17:00	2026-12-30 08:00	2027-01-07 17:00	PT_Normal
+%R	310024	300001	301022	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0024	Trigger check: No decision by 7-Jan	0	0	0	0	0					2027-01-07 17:00	2027-01-07 17:00	2027-01-07 17:00		2027-01-07 17:00	2027-01-07 17:00	PT_Normal
+%R	310026	300001	301025	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0026	Response action: Repayment monitoring plan and instalment calendar (master WBS 20.8.7)	16	16	0	0	0					2027-01-12 08:00	2027-01-13 17:00	2027-01-12 08:00	2027-01-13 17:00	2027-01-12 08:00	2027-01-13 17:00	PT_Normal
+%R	310027	300001	301025	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0027	Trigger check: Missed instalment	0	0	0	0	0					2027-01-13 17:00	2027-01-13 17:00	2027-01-13 17:00		2027-01-13 17:00	2027-01-13 17:00	PT_Normal
+%R	310029	300001	301028	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0029	Response action: Profile reconstruction and slicing; tune image count and resolution (master WBS 15.4.1)	48	48	0	0	0					2027-04-16 08:00	2027-04-23 17:00	2027-04-16 08:00	2027-04-23 17:00	2027-04-16 08:00	2027-04-23 17:00	PT_Normal
+%R	310030	300001	301028	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0030	Trigger check: Dense stage > 30 min	0	0	0	0	0					2027-04-23 17:00	2027-04-23 17:00	2027-04-23 17:00		2027-04-23 17:00	2027-04-23 17:00	PT_Normal
+%R	310032	300001	301031	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0032	Response action: Mitigation: Git remote + external-drive backup routine (master WBS 17.7)	16	16	0	0	0					2027-01-04 08:00	2027-01-05 17:00	2027-01-04 08:00	2027-01-05 17:00	2027-01-04 08:00	2027-01-05 17:00	PT_Normal
+%R	310033	300001	301031	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0033	Trigger check: Backup job fails	0	0	0	0	0					2027-01-05 17:00	2027-01-05 17:00	2027-01-05 17:00		2027-01-05 17:00	2027-01-05 17:00	PT_Normal
+%R	310035	300001	301034	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0035	Response action: Acquire external expertise: industry mentor and lab-technician access (master WBS 19.3)	40	40	0	0	0					2026-12-17 08:00	2026-12-23 17:00	2026-12-17 08:00	2026-12-23 17:00	2026-12-17 08:00	2026-12-23 17:00	PT_Normal
+%R	310036	300001	301034	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0036	Trigger check: Absence > 3 days	0	0	0	0	0					2026-12-23 17:00	2026-12-23 17:00	2026-12-23 17:00		2026-12-23 17:00	2026-12-23 17:00	PT_Normal
+%R	310038	300001	301037	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0038	Response action: Change control: change requests and approvals (supervisors as CCB) (master WBS 21.7)	624	624	0	0	0					2027-01-19 08:00	2027-05-10 17:00	2027-01-19 08:00	2027-05-10 17:00	2027-01-19 08:00	2027-05-10 17:00	PT_Normal
+%R	310039	300001	301037	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0039	Trigger check: Change request count	0	0	0	0	0					2027-05-10 17:00	2027-05-10 17:00	2027-05-10 17:00		2027-05-10 17:00	2027-05-10 17:00	PT_Normal
+%R	310041	300001	301040	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0041	Response action: Mitigation: UPS and power-cut safe-resume test (master WBS 17.8)	16	16	0	0	0					2027-01-04 08:00	2027-01-05 17:00	2027-01-04 08:00	2027-01-05 17:00	2027-01-04 08:00	2027-01-05 17:00	PT_Normal
+%R	310042	300001	301040	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0042	Trigger check: Power outage	0	0	0	0	0					2027-01-05 17:00	2027-01-05 17:00	2027-01-05 17:00		2027-01-05 17:00	2027-01-05 17:00	PT_Normal
+%R	310044	300001	301043	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0044	Response action: Print failure loop: check printer, material, errors; reprint (master WBS 13.2.3)	24	24	0	0	0					2027-03-22 08:00	2027-03-25 17:00	2027-03-22 08:00	2027-03-25 17:00	2027-03-22 08:00	2027-03-25 17:00	PT_Normal
+%R	310045	300001	301043	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0045	Trigger check: Print failure rate > 20 %	0	0	0	0	0					2027-03-25 17:00	2027-03-25 17:00	2027-03-25 17:00		2027-03-25 17:00	2027-03-25 17:00	PT_Normal
+%R	310047	300001	301046	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0047	Response action: First closed-loop printed replica trial (master WBS 13.2.4)	24	24	0	0	0					2027-03-26 08:00	2027-03-30 17:00	2027-03-26 08:00	2027-03-30 17:00	2027-03-26 08:00	2027-03-30 17:00	PT_Normal
+%R	310048	300001	301046	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0048	Trigger check: Waste bin full	0	0	0	0	0					2027-03-30 17:00	2027-03-30 17:00	2027-03-30 17:00		2027-03-30 17:00	2027-03-30 17:00	PT_Normal
+%R	310050	300001	301049	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0050	Response action: Mitigation: safety briefing and electrical/heat checklist (master WBS 17.10)	8	8	0	0	0					2027-01-04 08:00	2027-01-04 17:00	2027-01-04 08:00	2027-01-04 17:00	2027-01-04 08:00	2027-01-04 17:00	PT_Normal
+%R	310051	300001	301049	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0051	Trigger check: Near-miss report	0	0	0	0	0					2027-01-04 17:00	2027-01-04 17:00	2027-01-04 17:00		2027-01-04 17:00	2027-01-04 17:00	PT_Normal
+%R	310053	300001	301052	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0053	Response action: Accuracy evaluation: caliper measurements of replicas vs source objects (master WBS 14.3)	48	48	0	0	0					2027-04-12 08:00	2027-04-19 17:00	2027-04-12 08:00	2027-04-19 17:00	2027-04-12 08:00	2027-04-19 17:00	PT_Normal
+%R	310054	300001	301052	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0054	Trigger check: Error > tolerance	0	0	0	0	0					2027-04-19 17:00	2027-04-19 17:00	2027-04-19 17:00		2027-04-19 17:00	2027-04-19 17:00	PT_Normal
+%R	310056	300001	301055	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0056	Response action: Weekly supervisor progress meetings (Jan-May) (master WBS 18.4)	624	624	0	0	0					2027-01-19 08:00	2027-05-10 17:00	2027-01-19 08:00	2027-05-10 17:00	2027-01-19 08:00	2027-05-10 17:00	PT_Normal
+%R	310057	300001	301055	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0057	Trigger check: Slot not confirmed	0	0	0	0	0					2027-05-10 17:00	2027-05-10 17:00	2027-05-10 17:00		2027-05-10 17:00	2027-05-10 17:00	PT_Normal
+%R	310059	300001	301058	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0059	Response action: Mitigation: open-source licence audit (COLMAP, OpenMVS, PrusaSlicer, Open3D) (master WBS 17.9)	24	24	0	0	0					2027-01-04 08:00	2027-01-06 17:00	2027-01-04 08:00	2027-01-06 17:00	2027-01-04 08:00	2027-01-06 17:00	PT_Normal
+%R	310060	300001	301058	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0060	Trigger check: Audit finding	0	0	0	0	0					2027-01-06 17:00	2027-01-06 17:00	2027-01-06 17:00		2027-01-06 17:00	2027-01-06 17:00	PT_Normal
+%R	310062	300001	301061	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0062	Response action: Log schema and logging module (scan, validation, print status) (master WBS 12.3.1)	40	40	0	0	0					2027-02-12 08:00	2027-02-18 17:00	2027-02-12 08:00	2027-02-18 17:00	2027-02-12 08:00	2027-02-18 17:00	PT_Normal
+%R	310063	300001	301061	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0063	Trigger check: Build fails	0	0	0	0	0					2027-02-18 17:00	2027-02-18 17:00	2027-02-18 17:00		2027-02-18 17:00	2027-02-18 17:00	PT_Normal
+%R	310065	300001	301064	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0065	Response action: Auto exposure, white-balance and lighting presets (master WBS 15.2.2)	32	32	0	0	0					2027-02-19 08:00	2027-02-24 17:00	2027-02-19 08:00	2027-02-24 17:00	2027-02-19 08:00	2027-02-24 17:00	PT_Normal
+%R	310066	300001	301064	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0066	Trigger check: Exposure drift	0	0	0	0	0					2027-02-24 17:00	2027-02-24 17:00	2027-02-24 17:00		2027-02-24 17:00	2027-02-24 17:00	PT_Normal
+%R	310068	300001	301067	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0068	Response action: Assemble enclosure; re-test lighting uniformity (master WBS 15.3.3)	32	32	0	0	0					2027-03-04 08:00	2027-03-09 17:00	2027-03-04 08:00	2027-03-09 17:00	2027-03-04 08:00	2027-03-09 17:00	PT_Normal
+%R	310069	300001	301067	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0069	Trigger check: Temp > 40 C	0	0	0	0	0					2027-03-09 17:00	2027-03-09 17:00	2027-03-09 17:00		2027-03-09 17:00	2027-03-09 17:00	PT_Normal
+%R	310071	300001	301070	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0071	Response action: Industry feedback session 1: requirements and use cases (master WBS 18.3.2)	8	8	0	0	0					2027-02-12 08:00	2027-02-12 17:00	2027-02-12 08:00	2027-02-12 17:00	2027-02-12 08:00	2027-02-12 17:00	PT_Normal
+%R	310072	300001	301070	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0072	Trigger check: Positive response	0	0	0	0	0					2027-02-12 17:00	2027-02-12 17:00	2027-02-12 17:00		2027-02-12 17:00	2027-02-12 17:00	PT_Normal
+%R	310074	300001	301073	300001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0074	Response action: Re-baseline FYP-II schedule and cost via integrated change control (master WBS 11.3)	24	24	0	0	0					2026-12-10 08:00	2026-12-14 17:00	2026-12-10 08:00	2026-12-14 17:00	2026-12-10 08:00	2026-12-14 17:00	PT_Normal
+%R	310075	300001	301073	300001	0	N	1	N	N	CP_Drtn	TT_Mile	DT_FixedDrtn	TK_NotStart	A0075	Trigger check: 6.5 not done by 10-Nov	0	0	0	0	0					2026-12-14 17:00	2026-12-14 17:00	2026-12-14 17:00		2026-12-14 17:00	2026-12-14 17:00	PT_Normal
+%T	TASKACTV
+%F	task_id	actv_code_type_id	actv_code_id	proj_id
+%R	310002	370001	371005	300001
+%R	310002	370002	371003	300001
+%R	310002	370003	371006	300001
+%R	310002	370004	371007	300001
+%R	310003	370001	371005	300001
+%R	310003	370002	371003	300001
+%R	310003	370003	371006	300001
+%R	310003	370004	371007	300001
+%R	310005	370001	371005	300001
+%R	310005	370002	371003	300001
+%R	310005	370003	371006	300001
+%R	310005	370004	371008	300001
+%R	310006	370001	371005	300001
+%R	310006	370002	371003	300001
+%R	310006	370003	371006	300001
+%R	310006	370004	371008	300001
+%R	310008	370001	371005	300001
+%R	310008	370002	371002	300001
+%R	310008	370003	371006	300001
+%R	310008	370004	371009	300001
+%R	310009	370001	371005	300001
+%R	310009	370002	371002	300001
+%R	310009	370003	371006	300001
+%R	310009	370004	371009	300001
+%R	310011	370001	371010	300001
+%R	310011	370002	371002	300001
+%R	310011	370003	371006	300001
+%R	310011	370004	371007	300001
+%R	310012	370001	371010	300001
+%R	310012	370002	371002	300001
+%R	310012	370003	371006	300001
+%R	310012	370004	371007	300001
+%R	310014	370001	371011	300001
+%R	310014	370002	371003	300001
+%R	310014	370003	371012	300001
+%R	310014	370004	371007	300001
+%R	310015	370001	371011	300001
+%R	310015	370002	371003	300001
+%R	310015	370003	371012	300001
+%R	310015	370004	371007	300001
+%R	310017	370001	371013	300001
+%R	310017	370002	371003	300001
+%R	310017	370003	371006	300001
+%R	310017	370004	371007	300001
+%R	310018	370001	371013	300001
+%R	310018	370002	371003	300001
+%R	310018	370003	371006	300001
+%R	310018	370004	371007	300001
+%R	310020	370001	371014	300001
+%R	310020	370002	371003	300001
+%R	310020	370003	371006	300001
+%R	310020	370004	371009	300001
+%R	310021	370001	371014	300001
+%R	310021	370002	371003	300001
+%R	310021	370003	371006	300001
+%R	310021	370004	371009	300001
+%R	310023	370001	371013	300001
+%R	310023	370002	371002	300001
+%R	310023	370003	371006	300001
+%R	310023	370004	371007	300001
+%R	310024	370001	371013	300001
+%R	310024	370002	371002	300001
+%R	310024	370003	371006	300001
+%R	310024	370004	371007	300001
+%R	310026	370001	371013	300001
+%R	310026	370002	371002	300001
+%R	310026	370003	371015	300001
+%R	310026	370004	371009	300001
+%R	310027	370001	371013	300001
+%R	310027	370002	371002	300001
+%R	310027	370003	371015	300001
+%R	310027	370004	371009	300001
+%R	310029	370001	371016	300001
+%R	310029	370002	371002	300001
+%R	310029	370003	371017	300001
+%R	310029	370004	371009	300001
+%R	310030	370001	371016	300001
+%R	310030	370002	371002	300001
+%R	310030	370003	371017	300001
+%R	310030	370004	371009	300001
+%R	310032	370001	371018	300001
+%R	310032	370002	371003	300001
+%R	310032	370003	371006	300001
+%R	310032	370004	371007	300001
+%R	310033	370001	371018	300001
+%R	310033	370002	371003	300001
+%R	310033	370003	371006	300001
+%R	310033	370004	371007	300001
+%R	310035	370001	371016	300001
+%R	310035	370002	371003	300001
+%R	310035	370003	371006	300001
+%R	310035	370004	371007	300001
+%R	310036	370001	371016	300001
+%R	310036	370002	371003	300001
+%R	310036	370003	371006	300001
+%R	310036	370004	371007	300001
+%R	310038	370001	371019	300001
+%R	310038	370002	371003	300001
+%R	310038	370003	371012	300001
+%R	310038	370004	371009	300001
+%R	310039	370001	371019	300001
+%R	310039	370002	371003	300001
+%R	310039	370003	371012	300001
+%R	310039	370004	371009	300001
+%R	310041	370001	371018	300001
+%R	310041	370002	371002	300001
+%R	310041	370003	371006	300001
+%R	310041	370004	371007	300001
+%R	310042	370001	371018	300001
+%R	310042	370002	371002	300001
+%R	310042	370003	371006	300001
+%R	310042	370004	371007	300001
+%R	310044	370001	371005	300001
+%R	310044	370002	371002	300001
+%R	310044	370003	371006	300001
+%R	310044	370004	371009	300001
+%R	310045	370001	371005	300001
+%R	310045	370002	371002	300001
+%R	310045	370003	371006	300001
+%R	310045	370004	371009	300001
+%R	310047	370001	371020	300001
+%R	310047	370002	371002	300001
+%R	310047	370003	371006	300001
+%R	310047	370004	371008	300001
+%R	310048	370001	371020	300001
+%R	310048	370002	371002	300001
+%R	310048	370003	371006	300001
+%R	310048	370004	371008	300001
+%R	310050	370001	371010	300001
+%R	310050	370002	371002	300001
+%R	310050	370003	371012	300001
+%R	310050	370004	371007	300001
+%R	310051	370001	371010	300001
+%R	310051	370002	371002	300001
+%R	310051	370003	371012	300001
+%R	310051	370004	371007	300001
+%R	310053	370001	371005	300001
+%R	310053	370002	371003	300001
+%R	310053	370003	371006	300001
+%R	310053	370004	371009	300001
+%R	310054	370001	371005	300001
+%R	310054	370002	371003	300001
+%R	310054	370003	371006	300001
+%R	310054	370004	371009	300001
+%R	310056	370001	371011	300001
+%R	310056	370002	371002	300001
+%R	310056	370003	371015	300001
+%R	310056	370004	371008	300001
+%R	310057	370001	371011	300001
+%R	310057	370002	371002	300001
+%R	310057	370003	371015	300001
+%R	310057	370004	371008	300001
+%R	310059	370001	371021	300001
+%R	310059	370002	371003	300001
+%R	310059	370003	371006	300001
+%R	310059	370004	371007	300001
+%R	310060	370001	371021	300001
+%R	310060	370002	371003	300001
+%R	310060	370003	371006	300001
+%R	310060	370004	371007	300001
+%R	310062	370001	371005	300001
+%R	310062	370002	371002	300001
+%R	310062	370003	371006	300001
+%R	310062	370004	371008	300001
+%R	310063	370001	371005	300001
+%R	310063	370002	371002	300001
+%R	310063	370003	371006	300001
+%R	310063	370004	371008	300001
+%R	310065	370001	371005	300001
+%R	310065	370002	371002	300001
+%R	310065	370003	371006	300001
+%R	310065	370004	371009	300001
+%R	310066	370001	371005	300001
+%R	310066	370002	371002	300001
+%R	310066	370003	371006	300001
+%R	310066	370004	371009	300001
+%R	310068	370001	371020	300001
+%R	310068	370002	371001	300001
+%R	310068	370003	371015	300001
+%R	310068	370004	371008	300001
+%R	310069	370001	371020	300001
+%R	310069	370002	371001	300001
+%R	310069	370003	371015	300001
+%R	310069	370004	371008	300001
+%R	310071	370001	371022	300001
+%R	310071	370002	371002	300001
+%R	310071	370003	371023	300001
+%R	310071	370004	371008	300001
+%R	310072	370001	371022	300001
+%R	310072	370002	371002	300001
+%R	310072	370003	371023	300001
+%R	310072	370004	371008	300001
+%R	310074	370001	371011	300001
+%R	310074	370002	371004	300001
+%R	310074	370003	371006	300001
+%R	310074	370004	371007	300001
+%R	310075	370001	371011	300001
+%R	310075	370002	371004	300001
+%R	310075	370003	371006	300001
+%R	310075	370004	371007	300001
+%T	TASKMEMO
+%F	memo_id	proj_id	task_id	memo_type_id	task_memo
+%R	340001	300001	310002	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340002	300001	310005	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340003	300001	310008	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340004	300001	310011	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340005	300001	310014	1	<HTML><BODY>Avoid</BODY></HTML>
+%R	340006	300001	310017	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340007	300001	310020	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340008	300001	310023	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340009	300001	310026	1	<HTML><BODY>Accept</BODY></HTML>
+%R	340010	300001	310029	1	<HTML><BODY>Transfer</BODY></HTML>
+%R	340011	300001	310032	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340012	300001	310035	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340013	300001	310038	1	<HTML><BODY>Avoid</BODY></HTML>
+%R	340014	300001	310041	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340015	300001	310044	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340016	300001	310047	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340017	300001	310050	1	<HTML><BODY>Avoid</BODY></HTML>
+%R	340018	300001	310053	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340019	300001	310056	1	<HTML><BODY>Accept</BODY></HTML>
+%R	340020	300001	310059	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340021	300001	310062	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340022	300001	310065	1	<HTML><BODY>Mitigate</BODY></HTML>
+%R	340023	300001	310068	1	<HTML><BODY>Accept</BODY></HTML>
+%R	340024	300001	310071	1	<HTML><BODY>Exploit</BODY></HTML>
+%R	340025	300001	310074	1	<HTML><BODY>Mitigate</BODY></HTML>
+%T	WBSMEMO
+%F	wbs_memo_id	proj_id	wbs_id	memo_type_id	wbs_memo
+%R	350001	300001	301000	1	<HTML><BODY>Lecture 9-10: identify, qualitative/quantitative analysis, response planning, monitoring. 1-5 scales; Low 1-4, Medium 5-9, High 10-16, Critical 17-25. Register detail in Excel.</BODY></HTML>
+%R	350002	300001	301001	1	<HTML><BODY>Linked master task WBS 17.11. Mitigation: Restrict object class to matte textured; matte spray + masks; image-quality study. Contingency: Re-capture with texture aids; swap object</BODY></HTML>
+%R	350003	300001	301004	1	<HTML><BODY>Linked master task WBS 12.2.1. Mitigation: Scripted repair + validators before export; auto-flag for re-capture. Contingency: Manual repair in MeshLab for demo only</BODY></HTML>
+%R	350004	300001	301007	1	<HTML><BODY>Linked master task WBS 15.1.2. Mitigation: Bearings, settling delay, rigid base; stress test. Contingency: Re-print mount, re-balance plate</BODY></HTML>
+%R	350005	300001	301010	1	<HTML><BODY>Linked master task WBS 17.10. Mitigation: Heatsink, current limit, duty-cycle test; spare driver. Contingency: Replace driver from spares</BODY></HTML>
+%R	350006	300001	301013	1	<HTML><BODY>Linked master task WBS 11.5. Mitigation: Decision gate G1 with evidence; keep Arduino path as fallback. Contingency: Stay on Arduino + webcam</BODY></HTML>
+%R	350007	300001	301016	1	<HTML><BODY>Linked master task WBS 20.2. Mitigation: Early quotations, buy imported items first, 10% contingency. Contingency: Use reserve; descope optional items</BODY></HTML>
+%R	350008	300001	301019	1	<HTML><BODY>Linked master task WBS 20.4. Mitigation: Order early; two suppliers; local stock check. Contingency: Use existing webcam</BODY></HTML>
+%R	350009	300001	301022	1	<HTML><BODY>Linked master task WBS 20.8.4. Mitigation: Apply to 2-3 institutions; Shariah/interest-free options; self-funding fallback. Contingency: Self-fund reduced scope</BODY></HTML>
+%R	350010	300001	301025	1	<HTML><BODY>Linked master task WBS 20.8.7. Mitigation: Small loan size, sponsor/revenue plan, early repayment option. Contingency: Team contribution</BODY></HTML>
+%R	350011	300001	301028	1	<HTML><BODY>Linked master task WBS 15.4.1. Mitigation: Optional cloud GPU; reduce image size. Contingency: Run overnight batch</BODY></HTML>
+%R	350012	300001	301031	1	<HTML><BODY>Linked master task WBS 17.7. Mitigation: Git remote + external drive + weekly backup. Contingency: Restore from backup</BODY></HTML>
+%R	350013	300001	301034	1	<HTML><BODY>Linked master task WBS 19.3. Mitigation: Cross-training, shared repo, buffer in schedule. Contingency: Re-assign tasks; supervisor re-plan</BODY></HTML>
+%R	350014	300001	301037	1	<HTML><BODY>Linked master task WBS 21.7. Mitigation: Change control board; scope statement baseline. Contingency: Defer to future work</BODY></HTML>
+%R	350015	300001	301040	1	<HTML><BODY>Linked master task WBS 17.8. Mitigation: UPS; checkpoint and safe-resume. Contingency: Restart from last stage</BODY></HTML>
+%R	350016	300001	301043	1	<HTML><BODY>Linked master task WBS 13.2.3. Mitigation: Printer maintenance kit; first-layer checks; reprint loop. Contingency: Use departmental printer</BODY></HTML>
+%R	350017	300001	301046	1	<HTML><BODY>Linked master task WBS 13.2.4. Mitigation: PLA, small test prints, recycle failed prints. Contingency: Departmental recycling</BODY></HTML>
+%R	350018	300001	301049	1	<HTML><BODY>Linked master task WBS 17.10. Mitigation: Safety briefing, enclosure, interlock, 12 V only. Contingency: Stop work; first aid</BODY></HTML>
+%R	350019	300001	301052	1	<HTML><BODY>Linked master task WBS 14.3. Mitigation: Dense coverage, scale reference, calibration; measure and report honestly. Contingency: Report achieved accuracy and limits</BODY></HTML>
+%R	350020	300001	301055	1	<HTML><BODY>Linked master task WBS 18.4. Mitigation: Book slots early; weekly meetings. Contingency: Remote review</BODY></HTML>
+%R	350021	300001	301058	1	<HTML><BODY>Linked master task WBS 17.9. Mitigation: Licence audit; keep modules separable; legal advice before distribution. Contingency: Replace component</BODY></HTML>
+%R	350022	300001	301061	1	<HTML><BODY>Linked master task WBS 12.3.1. Mitigation: Pin versions; container/requirements file. Contingency: Roll back</BODY></HTML>
+%R	350023	300001	301064	1	<HTML><BODY>Linked master task WBS 15.2.2. Mitigation: Enclosure, diffused LED, fixed exposure. Contingency: Re-capture in enclosure</BODY></HTML>
+%R	350024	300001	301067	1	<HTML><BODY>Linked master task WBS 15.3.3. Mitigation: Ventilation, dry box, work early. Contingency: Pause printing</BODY></HTML>
+%R	350025	300001	301070	1	<HTML><BODY>Linked master task WBS 18.3.2. Mitigation: Early outreach, demo sessions, MOU outline. Contingency: -</BODY></HTML>
+%R	350026	300001	301073	1	<HTML><BODY>Linked master task WBS 11.3. Mitigation: Re-baseline, daily check on 6.3-6.5, supervisor escalation. Contingency: Compress FYP-I demo scope</BODY></HTML>
+%T	UDFVALUE
+%F	udf_type_id	fk_id	proj_id	udf_date	udf_number	udf_text	udf_code_id
+%R	360001	310002	300001			Technical	
+%R	360001	310005	300001			Technical	
+%R	360001	310008	300001			Technical	
+%R	360001	310011	300001			Safety	
+%R	360001	310014	300001			Schedule	
+%R	360001	310017	300001			Financial	
+%R	360001	310020	300001			Procurement	
+%R	360001	310023	300001			Financial	
+%R	360001	310026	300001			Financial	
+%R	360001	310029	300001			Resource	
+%R	360001	310032	300001			Operational	
+%R	360001	310035	300001			Resource	
+%R	360001	310038	300001			Scope	
+%R	360001	310041	300001			Operational	
+%R	360001	310044	300001			Technical	
+%R	360001	310047	300001			Environmental	
+%R	360001	310050	300001			Safety	
+%R	360001	310053	300001			Technical	
+%R	360001	310056	300001			Schedule	
+%R	360001	310059	300001			External	
+%R	360001	310062	300001			Technical	
+%R	360001	310065	300001			Technical	
+%R	360001	310068	300001			Environmental	
+%R	360001	310071	300001			Opportunity	
+%R	360001	310074	300001			Schedule	
+%R	360002	310002	300001			Mitigate	
+%R	360003	310002	300001			Technical Lead	
+%R	360004	310002	300001			High	
+%R	360005	310002	300001			Mitigating	
+%R	360006	310002	300001			Registered images < 90 %	
+%R	360007	310002	300001			Restrict object class to matte textured; matte spray + masks; image-quality study	
+%R	360008	310002	300001			Re-capture with texture aids; swap object	
+%R	360009	310002	300001		4		
+%R	360010	310002	300001		4		
+%R	360011	310002	300001		16		
+%R	360012	310002	300001		71400.0		
+%R	360013	310002	300001			R01	
+%R	360014	310002	300001		70		
+%R	360015	310002	300001		102000		
+%R	360016	310002	300001		3		
+%R	360017	310002	300001		3		
+%R	360018	310002	300001		9		
+%R	360019	310002	300001			Imminent (<30d)	
+%R	360020	310002	300001			Technical Lead	
+%R	360021	310002	300001			Project Manager	
+%R	360022	310002	300001			Supervisor	
+%R	360023	310002	300001			Team Members	
+%R	360002	310005	300001			Mitigate	
+%R	360003	310005	300001			Technical Lead	
+%R	360004	310005	300001			High	
+%R	360005	310005	300001			Open	
+%R	360006	310005	300001			Validator fail	
+%R	360007	310005	300001			Scripted repair + validators before export; auto-flag for re-capture	
+%R	360008	310005	300001			Manual repair in MeshLab for demo only	
+%R	360009	310005	300001		3		
+%R	360010	310005	300001		4		
+%R	360011	310005	300001		12		
+%R	360012	310005	300001		51000.0		
+%R	360013	310005	300001			R02	
+%R	360014	310005	300001		50		
+%R	360015	310005	300001		102000		
+%R	360016	310005	300001		2		
+%R	360017	310005	300001		4		
+%R	360018	310005	300001		8		
+%R	360019	310005	300001			Near (30-90d)	
+%R	360020	310005	300001			Technical Lead	
+%R	360021	310005	300001			Project Manager	
+%R	360022	310005	300001			Supervisor	
+%R	360023	310005	300001			Team Members	
+%R	360002	310008	300001			Mitigate	
+%R	360003	310008	300001			Technical Lead	
+%R	360004	310008	300001			Medium	
+%R	360005	310008	300001			Monitoring	
+%R	360006	310008	300001			Blur score above limit	
+%R	360007	310008	300001			Bearings, settling delay, rigid base; stress test	
+%R	360008	310008	300001			Re-print mount, re-balance plate	
+%R	360009	310008	300001		3		
+%R	360010	310008	300001		3		
+%R	360011	310008	300001		9		
+%R	360012	310008	300001		32500.0		
+%R	360013	310008	300001			R03	
+%R	360014	310008	300001		50		
+%R	360015	310008	300001		65000		
+%R	360016	310008	300001		2		
+%R	360017	310008	300001		3		
+%R	360018	310008	300001		6		
+%R	360019	310008	300001			Near (30-90d)	
+%R	360020	310008	300001			Technical Lead	
+%R	360021	310008	300001			Project Manager	
+%R	360022	310008	300001			Supervisor	
+%R	360023	310008	300001			Team Members	
+%R	360002	310011	300001			Mitigate	
+%R	360003	310011	300001			Hardware Lead	
+%R	360004	310011	300001			Medium	
+%R	360005	310011	300001			Mitigating	
+%R	360006	310011	300001			Driver temp alarm	
+%R	360007	310011	300001			Heatsink, current limit, duty-cycle test; spare driver	
+%R	360008	310011	300001			Replace driver from spares	
+%R	360009	310011	300001		2		
+%R	360010	310011	300001		3		
+%R	360011	310011	300001		6		
+%R	360012	310011	300001		17100.0		
+%R	360013	310011	300001			R04	
+%R	360014	310011	300001		30		
+%R	360015	310011	300001		57000		
+%R	360016	310011	300001		1		
+%R	360017	310011	300001		3		
+%R	360018	310011	300001		3		
+%R	360019	310011	300001			Imminent (<30d)	
+%R	360020	310011	300001			Hardware Lead	
+%R	360021	310011	300001			Project Manager	
+%R	360022	310011	300001			Supervisor	
+%R	360023	310011	300001			Lab Incharge	
+%R	360002	310014	300001			Avoid	
+%R	360003	310014	300001			Project Manager	
+%R	360004	310014	300001			High	
+%R	360005	310014	300001			Mitigating	
+%R	360006	310014	300001			G1 not decided by 15-Dec	
+%R	360007	310014	300001			Decision gate G1 with evidence; keep Arduino path as fallback	
+%R	360008	310014	300001			Stay on Arduino + webcam	
+%R	360009	310014	300001		3		
+%R	360010	310014	300001		4		
+%R	360011	310014	300001		12		
+%R	360012	310014	300001		69000.0		
+%R	360013	310014	300001			R05	
+%R	360014	310014	300001		50		
+%R	360015	310014	300001		138000		
+%R	360016	310014	300001		2		
+%R	360017	310014	300001		4		
+%R	360018	310014	300001		8		
+%R	360019	310014	300001			Imminent (<30d)	
+%R	360020	310014	300001			Project Manager	
+%R	360021	310014	300001			Supervisor	
+%R	360022	310014	300001			Technical Lead	
+%R	360023	310014	300001			Team Members	
+%R	360002	310017	300001			Mitigate	
+%R	360003	310017	300001			Finance Lead	
+%R	360004	310017	300001			High	
+%R	360005	310017	300001			Mitigating	
+%R	360006	310017	300001			Quote > +10 %	
+%R	360007	310017	300001			Early quotations, buy imported items first, 10% contingency	
+%R	360008	310017	300001			Use reserve; descope optional items	
+%R	360009	310017	300001		3		
+%R	360010	310017	300001		4		
+%R	360011	310017	300001		12		
+%R	360012	310017	300001		42000.0		
+%R	360013	310017	300001			R06	
+%R	360014	310017	300001		50		
+%R	360015	310017	300001		84000		
+%R	360016	310017	300001		2		
+%R	360017	310017	300001		4		
+%R	360018	310017	300001		8		
+%R	360019	310017	300001			Imminent (<30d)	
+%R	360020	310017	300001			Finance Lead	
+%R	360021	310017	300001			Project Manager	
+%R	360022	310017	300001			Supervisor	
+%R	360023	310017	300001			Team Members	
+%R	360002	310020	300001			Mitigate	
+%R	360003	310020	300001			Hardware Lead	
+%R	360004	310020	300001			High	
+%R	360005	310020	300001			Monitoring	
+%R	360006	310020	300001			No dispatch in 7 days	
+%R	360007	310020	300001			Order early; two suppliers; local stock check	
+%R	360008	310020	300001			Use existing webcam	
+%R	360009	310020	300001		3		
+%R	360010	310020	300001		4		
+%R	360011	310020	300001		12		
+%R	360012	310020	300001		51000.0		
+%R	360013	310020	300001			R07	
+%R	360014	310020	300001		50		
+%R	360015	310020	300001		102000		
+%R	360016	310020	300001		2		
+%R	360017	310020	300001		3		
+%R	360018	310020	300001		6		
+%R	360019	310020	300001			Near (30-90d)	
+%R	360020	310020	300001			Hardware Lead	
+%R	360021	310020	300001			Project Manager	
+%R	360022	310020	300001			Finance Lead	
+%R	360023	310020	300001			Supervisor	
+%R	360002	310023	300001			Mitigate	
+%R	360003	310023	300001			Finance Lead	
+%R	360004	310023	300001			Medium	
+%R	360005	310023	300001			Mitigating	
+%R	360006	310023	300001			No decision by 7-Jan	
+%R	360007	310023	300001			Apply to 2-3 institutions; Shariah/interest-free options; self-funding fallback	
+%R	360008	310023	300001			Self-fund reduced scope	
+%R	360009	310023	300001		3		
+%R	360010	310023	300001		3		
+%R	360011	310023	300001		9		
+%R	360012	310023	300001		28500.0		
+%R	360013	310023	300001			R08	
+%R	360014	310023	300001		50		
+%R	360015	310023	300001		57000		
+%R	360016	310023	300001		2		
+%R	360017	310023	300001		3		
+%R	360018	310023	300001		6		
+%R	360019	310023	300001			Imminent (<30d)	
+%R	360020	310023	300001			Finance Lead	
+%R	360021	310023	300001			Project Manager	
+%R	360022	310023	300001			Supervisor	
+%R	360023	310023	300001			Team Members	
+%R	360002	310026	300001			Accept	
+%R	360003	310026	300001			Finance Lead	
+%R	360004	310026	300001			Medium	
+%R	360005	310026	300001			Monitoring	
+%R	360006	310026	300001			Missed instalment	
+%R	360007	310026	300001			Small loan size, sponsor/revenue plan, early repayment option	
+%R	360008	310026	300001			Team contribution	
+%R	360009	310026	300001		4		
+%R	360010	310026	300001		2		
+%R	360011	310026	300001		8		
+%R	360012	310026	300001		11900.0		
+%R	360013	310026	300001			R09	
+%R	360014	310026	300001		70		
+%R	360015	310026	300001		17000		
+%R	360016	310026	300001		3		
+%R	360017	310026	300001		2		
+%R	360018	310026	300001		6		
+%R	360019	310026	300001			Near (30-90d)	
+%R	360020	310026	300001			Finance Lead	
+%R	360021	310026	300001			Project Manager	
+%R	360022	310026	300001			Supervisor	
+%R	360023	310026	300001			Team Members	
+%R	360002	310029	300001			Transfer	
+%R	360003	310029	300001			Project Manager	
+%R	360004	310029	300001			Medium	
+%R	360005	310029	300001			Monitoring	
+%R	360006	310029	300001			Dense stage > 30 min	
+%R	360007	310029	300001			Optional cloud GPU; reduce image size	
+%R	360008	310029	300001			Run overnight batch	
+%R	360009	310029	300001		3		
+%R	360010	310029	300001		3		
+%R	360011	310029	300001		9		
+%R	360012	310029	300001		17500.0		
+%R	360013	310029	300001			R10	
+%R	360014	310029	300001		50		
+%R	360015	310029	300001		35000		
+%R	360016	310029	300001		2		
+%R	360017	310029	300001		3		
+%R	360018	310029	300001		6		
+%R	360019	310029	300001			Distant (>90d)	
+%R	360020	310029	300001			Project Manager	
+%R	360021	310029	300001			Supervisor	
+%R	360022	310029	300001			Team Members	
+%R	360023	310029	300001			Department	
+%R	360002	310032	300001			Mitigate	
+%R	360003	310032	300001			Hardware Lead	
+%R	360004	310032	300001			High	
+%R	360005	310032	300001			Mitigating	
+%R	360006	310032	300001			Backup job fails	
+%R	360007	310032	300001			Git remote + external drive + weekly backup	
+%R	360008	310032	300001			Restore from backup	
+%R	360009	310032	300001		5		
+%R	360010	310032	300001		2		
+%R	360011	310032	300001		10		
+%R	360012	310032	300001		23400.0		
+%R	360013	310032	300001			R11	
+%R	360014	310032	300001		90		
+%R	360015	310032	300001		26000		
+%R	360016	310032	300001		4		
+%R	360017	310032	300001		2		
+%R	360018	310032	300001		8		
+%R	360019	310032	300001			Imminent (<30d)	
+%R	360020	310032	300001			Hardware Lead	
+%R	360021	310032	300001			Project Manager	
+%R	360022	310032	300001			Technical Lead	
+%R	360023	310032	300001			Supervisor	
+%R	360002	310035	300001			Mitigate	
+%R	360003	310035	300001			Project Manager	
+%R	360004	310035	300001			High	
+%R	360005	310035	300001			Mitigating	
+%R	360006	310035	300001			Absence > 3 days	
+%R	360007	310035	300001			Cross-training, shared repo, buffer in schedule	
+%R	360008	310035	300001			Re-assign tasks; supervisor re-plan	
+%R	360009	310035	300001		3		
+%R	360010	310035	300001		4		
+%R	360011	310035	300001		12		
+%R	360012	310035	300001		78000.0		
+%R	360013	310035	300001			R12	
+%R	360014	310035	300001		50		
+%R	360015	310035	300001		156000		
+%R	360016	310035	300001		2		
+%R	360017	310035	300001		3		
+%R	360018	310035	300001		6		
+%R	360019	310035	300001			Imminent (<30d)	
+%R	360020	310035	300001			Project Manager	
+%R	360021	310035	300001			Supervisor	
+%R	360022	310035	300001			Team Members	
+%R	360023	310035	300001			Department	
+%R	360002	310038	300001			Avoid	
+%R	360003	310038	300001			Project Manager	
+%R	360004	310038	300001			High	
+%R	360005	310038	300001			Monitoring	
+%R	360006	310038	300001			Change request count	
+%R	360007	310038	300001			Change control board; scope statement baseline	
+%R	360008	310038	300001			Defer to future work	
+%R	360009	310038	300001		3		
+%R	360010	310038	300001		4		
+%R	360011	310038	300001		12		
+%R	360012	310038	300001		69000.0		
+%R	360013	310038	300001			R13	
+%R	360014	310038	300001		50		
+%R	360015	310038	300001		138000		
+%R	360016	310038	300001		2		
+%R	360017	310038	300001		4		
+%R	360018	310038	300001		8		
+%R	360019	310038	300001			Near (30-90d)	
+%R	360020	310038	300001			Project Manager	
+%R	360021	310038	300001			Supervisor	
+%R	360022	310038	300001			Technical Lead	
+%R	360023	310038	300001			Team Members	
+%R	360002	310041	300001			Mitigate	
+%R	360003	310041	300001			Hardware Lead	
+%R	360004	310041	300001			Medium	
+%R	360005	310041	300001			Mitigating	
+%R	360006	310041	300001			Power outage	
+%R	360007	310041	300001			UPS; checkpoint and safe-resume	
+%R	360008	310041	300001			Restart from last stage	
+%R	360009	310041	300001		4		
+%R	360010	310041	300001		2		
+%R	360011	310041	300001		8		
+%R	360012	310041	300001		14000.0		
+%R	360013	310041	300001			R14	
+%R	360014	310041	300001		70		
+%R	360015	310041	300001		20000		
+%R	360016	310041	300001		3		
+%R	360017	310041	300001		2		
+%R	360018	310041	300001		6		
+%R	360019	310041	300001			Imminent (<30d)	
+%R	360020	310041	300001			Hardware Lead	
+%R	360021	310041	300001			Project Manager	
+%R	360022	310041	300001			Technical Lead	
+%R	360023	310041	300001			Supervisor	
+%R	360002	310044	300001			Mitigate	
+%R	360003	310044	300001			Technical Lead	
+%R	360004	310044	300001			Medium	
+%R	360005	310044	300001			Monitoring	
+%R	360006	310044	300001			Print failure rate > 20 %	
+%R	360007	310044	300001			Printer maintenance kit; first-layer checks; reprint loop	
+%R	360008	310044	300001			Use departmental printer	
+%R	360009	310044	300001		3		
+%R	360010	310044	300001		3		
+%R	360011	310044	300001		9		
+%R	360012	310044	300001		28500.0		
+%R	360013	310044	300001			R15	
+%R	360014	310044	300001		50		
+%R	360015	310044	300001		57000		
+%R	360016	310044	300001		2		
+%R	360017	310044	300001		3		
+%R	360018	310044	300001		6		
+%R	360019	310044	300001			Distant (>90d)	
+%R	360020	310044	300001			Technical Lead	
+%R	360021	310044	300001			Project Manager	
+%R	360022	310044	300001			Supervisor	
+%R	360023	310044	300001			Team Members	
+%R	360002	310047	300001			Mitigate	
+%R	360003	310047	300001			Hardware Lead	
+%R	360004	310047	300001			Medium	
+%R	360005	310047	300001			Open	
+%R	360006	310047	300001			Waste bin full	
+%R	360007	310047	300001			PLA, small test prints, recycle failed prints	
+%R	360008	310047	300001			Departmental recycling	
+%R	360009	310047	300001		2		
+%R	360010	310047	300001		3		
+%R	360011	310047	300001		6		
+%R	360012	310047	300001		10500.0		
+%R	360013	310047	300001			R16	
+%R	360014	310047	300001		30		
+%R	360015	310047	300001		35000		
+%R	360016	310047	300001		1		
+%R	360017	310047	300001		3		
+%R	360018	310047	300001		3		
+%R	360019	310047	300001			Distant (>90d)	
+%R	360020	310047	300001			Hardware Lead	
+%R	360021	310047	300001			Project Manager	
+%R	360022	310047	300001			Supervisor	
+%R	360023	310047	300001			Lab Incharge	
+%R	360002	310050	300001			Avoid	
+%R	360003	310050	300001			Hardware Lead	
+%R	360004	310050	300001			Medium	
+%R	360005	310050	300001			Mitigating	
+%R	360006	310050	300001			Near-miss report	
+%R	360007	310050	300001			Safety briefing, enclosure, interlock, 12 V only	
+%R	360008	310050	300001			Stop work; first aid	
+%R	360009	310050	300001		2		
+%R	360010	310050	300001		4		
+%R	360011	310050	300001		8		
+%R	360012	310050	300001		46800.0		
+%R	360013	310050	300001			R17	
+%R	360014	310050	300001		30		
+%R	360015	310050	300001		156000		
+%R	360016	310050	300001		1		
+%R	360017	310050	300001		3		
+%R	360018	310050	300001		3		
+%R	360019	310050	300001			Imminent (<30d)	
+%R	360020	310050	300001			Hardware Lead	
+%R	360021	310050	300001			Project Manager	
+%R	360022	310050	300001			Supervisor	
+%R	360023	310050	300001			Lab Incharge	
+%R	360002	310053	300001			Mitigate	
+%R	360003	310053	300001			Technical Lead	
+%R	360004	310053	300001			High	
+%R	360005	310053	300001			Monitoring	
+%R	360006	310053	300001			Error > tolerance	
+%R	360007	310053	300001			Dense coverage, scale reference, calibration; measure and report honestly	
+%R	360008	310053	300001			Report achieved accuracy and limits	
+%R	360009	310053	300001		4		
+%R	360010	310053	300001		3		
+%R	360011	310053	300001		12		
+%R	360012	310053	300001		45500.0		
+%R	360013	310053	300001			R18	
+%R	360014	310053	300001		70		
+%R	360015	310053	300001		65000		
+%R	360016	310053	300001		3		
+%R	360017	310053	300001		3		
+%R	360018	310053	300001		9		
+%R	360019	310053	300001			Distant (>90d)	
+%R	360020	310053	300001			Technical Lead	
+%R	360021	310053	300001			Project Manager	
+%R	360022	310053	300001			Supervisor	
+%R	360023	310053	300001			Team Members	
+%R	360002	310056	300001			Accept	
+%R	360003	310056	300001			Project Manager	
+%R	360004	310056	300001			Medium	
+%R	360005	310056	300001			Open	
+%R	360006	310056	300001			Slot not confirmed	
+%R	360007	310056	300001			Book slots early; weekly meetings	
+%R	360008	310056	300001			Remote review	
+%R	360009	310056	300001		2		
+%R	360010	310056	300001		3		
+%R	360011	310056	300001		6		
+%R	360012	310056	300001		10500.0		
+%R	360013	310056	300001			R19	
+%R	360014	310056	300001		30		
+%R	360015	310056	300001		35000		
+%R	360016	310056	300001		1		
+%R	360017	310056	300001		3		
+%R	360018	310056	300001		3		
+%R	360019	310056	300001			Near (30-90d)	
+%R	360020	310056	300001			Project Manager	
+%R	360021	310056	300001			Supervisor	
+%R	360022	310056	300001			Technical Lead	
+%R	360023	310056	300001			Team Members	
+%R	360002	310059	300001			Mitigate	
+%R	360003	310059	300001			Project Manager	
+%R	360004	310059	300001			High	
+%R	360005	310059	300001			Mitigating	
+%R	360006	310059	300001			Audit finding	
+%R	360007	310059	300001			Licence audit; keep modules separable; legal advice before distribution	
+%R	360008	310059	300001			Replace component	
+%R	360009	310059	300001		3		
+%R	360010	310059	300001		4		
+%R	360011	310059	300001		12		
+%R	360012	310059	300001		51000.0		
+%R	360013	310059	300001			R20	
+%R	360014	310059	300001		50		
+%R	360015	310059	300001		102000		
+%R	360016	310059	300001		2		
+%R	360017	310059	300001		4		
+%R	360018	310059	300001		8		
+%R	360019	310059	300001			Imminent (<30d)	
+%R	360020	310059	300001			Project Manager	
+%R	360021	310059	300001			Supervisor	
+%R	360022	310059	300001			Legal/Industry Contact	
+%R	360023	310059	300001			Team Members	
+%R	360002	310062	300001			Mitigate	
+%R	360003	310062	300001			Technical Lead	
+%R	360004	310062	300001			Medium	
+%R	360005	310062	300001			Open	
+%R	360006	310062	300001			Build fails	
+%R	360007	310062	300001			Pin versions; container/requirements file	
+%R	360008	310062	300001			Roll back	
+%R	360009	310062	300001		3		
+%R	360010	310062	300001		3		
+%R	360011	310062	300001		9		
+%R	360012	310062	300001		17500.0		
+%R	360013	310062	300001			R21	
+%R	360014	310062	300001		50		
+%R	360015	310062	300001		35000		
+%R	360016	310062	300001		2		
+%R	360017	310062	300001		3		
+%R	360018	310062	300001		6		
+%R	360019	310062	300001			Near (30-90d)	
+%R	360020	310062	300001			Technical Lead	
+%R	360021	310062	300001			Project Manager	
+%R	360022	310062	300001			Supervisor	
+%R	360023	310062	300001			Team Members	
+%R	360002	310065	300001			Mitigate	
+%R	360003	310065	300001			Technical Lead	
+%R	360004	310065	300001			Medium	
+%R	360005	310065	300001			Monitoring	
+%R	360006	310065	300001			Exposure drift	
+%R	360007	310065	300001			Enclosure, diffused LED, fixed exposure	
+%R	360008	310065	300001			Re-capture in enclosure	
+%R	360009	310065	300001		3		
+%R	360010	310065	300001		3		
+%R	360011	310065	300001		9		
+%R	360012	310065	300001		25000.0		
+%R	360013	310065	300001			R22	
+%R	360014	310065	300001		50		
+%R	360015	310065	300001		50000		
+%R	360016	310065	300001		2		
+%R	360017	310065	300001		3		
+%R	360018	310065	300001		6		
+%R	360019	310065	300001			Near (30-90d)	
+%R	360020	310065	300001			Technical Lead	
+%R	360021	310065	300001			Project Manager	
+%R	360022	310065	300001			Supervisor	
+%R	360023	310065	300001			Team Members	
+%R	360002	310068	300001			Accept	
+%R	360003	310068	300001			Hardware Lead	
+%R	360004	310068	300001			Low	
+%R	360005	310068	300001			Open	
+%R	360006	310068	300001			Temp > 40 C	
+%R	360007	310068	300001			Ventilation, dry box, work early	
+%R	360008	310068	300001			Pause printing	
+%R	360009	310068	300001		2		
+%R	360010	310068	300001		2		
+%R	360011	310068	300001		4		
+%R	360012	310068	300001		7800.0		
+%R	360013	310068	300001			R23	
+%R	360014	310068	300001		30		
+%R	360015	310068	300001		26000		
+%R	360016	310068	300001		1		
+%R	360017	310068	300001		2		
+%R	360018	310068	300001		2		
+%R	360019	310068	300001			Near (30-90d)	
+%R	360020	310068	300001			Hardware Lead	
+%R	360021	310068	300001			Project Manager	
+%R	360022	310068	300001			Supervisor	
+%R	360023	310068	300001			Lab Incharge	
+%R	360002	310071	300001			Exploit	
+%R	360003	310071	300001			Project Manager	
+%R	360004	310071	300001			Medium	
+%R	360005	310071	300001			Open	
+%R	360006	310071	300001			Positive response	
+%R	360007	310071	300001			Early outreach, demo sessions, MOU outline	
+%R	360008	310071	300001			-	
+%R	360009	310071	300001		2		
+%R	360010	310071	300001		3		
+%R	360011	310071	300001		6		
+%R	360012	310071	300001		17100.0		
+%R	360013	310071	300001			R24	
+%R	360014	310071	300001		30		
+%R	360015	310071	300001		57000		
+%R	360016	310071	300001		2		
+%R	360017	310071	300001		3		
+%R	360018	310071	300001		6		
+%R	360019	310071	300001			Near (30-90d)	
+%R	360020	310071	300001			Project Manager	
+%R	360021	310071	300001			Supervisor	
+%R	360022	310071	300001			Technical Lead	
+%R	360023	310071	300001			Team Members	
+%R	360002	310074	300001			Mitigate	
+%R	360003	310074	300001			Project Manager	
+%R	360004	310074	300001			Critical	
+%R	360005	310074	300001			Mitigating	
+%R	360006	310074	300001			6.5 not done by 10-Nov	
+%R	360007	310074	300001			Re-baseline, daily check on 6.3-6.5, supervisor escalation	
+%R	360008	310074	300001			Compress FYP-I demo scope	
+%R	360009	310074	300001		5		
+%R	360010	310074	300001		4		
+%R	360011	310074	300001		20		
+%R	360012	310074	300001		124200.0		
+%R	360013	310074	300001			R25	
+%R	360014	310074	300001		90		
+%R	360015	310074	300001		138000		
+%R	360016	310074	300001		4		
+%R	360017	310074	300001		4		
+%R	360018	310074	300001		16		
+%R	360019	310074	300001			Imminent (<30d)	
+%R	360020	310074	300001			Project Manager	
+%R	360021	310074	300001			Supervisor	
+%R	360022	310074	300001			Technical Lead	
+%R	360023	310074	300001			Team Members	
+%E

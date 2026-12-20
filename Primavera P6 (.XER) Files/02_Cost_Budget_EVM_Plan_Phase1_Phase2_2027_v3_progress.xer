@@ -1,0 +1,1403 @@
+ERMHDR	19.12	2026-11-28	Project	admin	admin	PMDB	Project Management	USD
+%T	CURRTYPE
+%F	curr_id	decimal_digit_cnt	curr_symbol	decimal_symbol	digit_group_symbol	pos_curr_fmt_type	neg_curr_fmt_type	curr_type	curr_short_name	group_digit_cnt	base_exch_rate
+%R	1	2	$	.	,	#1.1	(#1.1)	US Dollar	USD	3	1
+%T	COSTTYPE
+%F	cost_type_id	seq_num	cost_type
+%R	1	1	Book cost (notional labour / software)
+%R	2	2	Cash cost
+%R	3	3	Reserve (contingency)
+%T	MEMOTYPE
+%F	memo_type_id	seq_num	memo_type
+%R	1	1	Notes
+%T	UDFTYPE
+%F	udf_type_id	table_name	udf_type_name	udf_type_label	logical_data_type	super_flag	indicator_expression	summary_method	export_flag
+%R	260001	TASK	Cost ID	Cost ID	FT_TEXT	N			Y
+%R	260002	TASK	Cost category	Cost category	FT_TEXT	N			Y
+%R	260003	TASK	Cash cost vs book cost	Cash cost vs book cost	FT_TEXT	N			Y
+%R	260004	TASK	Fixed vs variable	Fixed vs variable	FT_TEXT	N			Y
+%R	260005	TASK	Estimate class	Estimate class	FT_TEXT	N			Y
+%R	260006	TASK	Quantity	Quantity	FT_FLOAT	N			Y
+%R	260007	TASK	Unit price (USD)	Unit price (USD)	FT_FLOAT	N			Y
+%R	260008	TASK	Total = Qty x Unit price (USD)	Total = Qty x Unit price (USD)	FT_FLOAT	N			Y
+%R	260009	TASK	PV - Planned Value (BCWS)	PV - Planned Value (BCWS)	FT_MONEY	N			Y
+%R	260010	TASK	EV - Earned Value	EV - Earned Value	FT_MONEY	N			Y
+%R	260011	TASK	AC - Actual Cost	AC - Actual Cost	FT_MONEY	N			Y
+%R	260012	TASK	Phase	Phase	FT_TEXT	N			Y
+%R	260013	TASK	% of project BAC	% of project BAC	FT_FLOAT	N			Y
+%R	260014	TASK	PV % of BAC (cumulative)	PV % of BAC (cumulative)	FT_FLOAT	N			Y
+%R	260015	TASK	CPI = EV/AC	CPI = EV/AC	FT_FLOAT	N			Y
+%R	260016	TASK	CPIC = cumulative CPI	CPIC = cumulative CPI	FT_FLOAT	N			Y
+%R	260017	TASK	Crash plan	Crash plan	FT_TEXT	N			Y
+%R	260018	TASK	Crash slope (Rs/day)	Crash slope (Rs/day)	FT_MONEY	N			Y
+%R	260019	TASK	CV - Cost Variance (EV-AC)	CV - Cost Variance (EV-AC)	FT_MONEY	N			Y
+%R	260020	TASK	VAC = BAC-EAC	VAC = BAC-EAC	FT_FLOAT	N			Y
+%R	260021	TASK	Unit price (Rs)	Unit price (Rs)	FT_FLOAT	N			Y
+%R	260022	TASK	Total slack (days)	Total slack (days)	FT_TEXT	N			Y
+%R	260023	TASK	BAC - Budget at Completion	BAC - Budget at Completion	FT_MONEY	N			Y
+%R	260024	TASK	VAR - Variance (BAC-AC)	VAR - Variance (BAC-AC)	FT_MONEY	N			Y
+%R	260025	TASK	SV - Schedule Variance (EV-PV)	SV - Schedule Variance (EV-PV)	FT_MONEY	N			Y
+%R	260026	TASK	SPI = EV/PV	SPI = EV/PV	FT_FLOAT	N			Y
+%R	260027	TASK	EAC - Est. at Completion	EAC - Est. at Completion	FT_MONEY	N			Y
+%R	260028	TASK	ETC = EAC-AC	ETC = EAC-AC	FT_FLOAT	N			Y
+%T	CALENDAR
+%F	clndr_id	default_flag	clndr_name	proj_id	base_clndr_id	last_chng_date	clndr_type	day_hr_cnt	week_hr_cnt	month_hr_cnt	year_hr_cnt	rsrc_private	clndr_data
+%R	200001	Y	Project Mon-Fri 8h (3D-SCAN-COST-EVM-V3)	200001		2026-11-28	CA_Project	8	40	172	2064	N	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||3()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||4()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||5()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||6()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||7()())))(0||Exceptions()((0||0(d|46423)())(0||1(d|46469)())))))
+%T	PROJECT
+%F	proj_id	fy_start_month_num	rsrc_self_add_flag	allow_complete_flag	rsrc_multi_assign_flag	checkout_flag	project_flag	step_complete_flag	cost_qty_recalc_flag	batch_sum_flag	name_sep_char	def_complete_pct_type	proj_short_name	clndr_id	task_code_base	task_code_step	priority_num	wbs_max_sum_level	strgy_priority_num	critical_drtn_hr_cnt	def_cost_per_qty	last_recalc_date	plan_start_date	scd_end_date	add_date	def_duration_type	task_code_prefix	def_qty_type	add_act_remain_flag	act_this_per_link_flag	def_task_type	act_pct_link_flag	critical_path_type	def_rollup_dates_flag	use_project_baseline_flag	rem_target_link_flag	reset_planned_flag	allow_neg_act_flag	sum_assign_level	export_flag	guid	orig_proj_id	source_proj_id	base_type_id	sum_base_proj_id	loaded_scope_level	baselines_to_export
+%R	200001	1	Y	Y	Y	N	Y	N	N	Y	.	CP_Drtn	3D-SCAN-COST-EVM-V3	200001	1000	10	500	0	500	0	0	2027-08-31 17:00	2027-01-01 08:00	2027-12-24 17:00	2026-11-28 08:00	DT_FixedDrtn	A	QT_Hour	N	Y	TT_Task	Y	CT_TotFloat	N	N	Y	N	N	SL_Taskrsrc	Y	PPPPPPPPPPPPPPPPPPPPPP					7	
+%T	PROJWBS
+%F	wbs_id	proj_id	seq_num	est_wt	proj_node_flag	sum_data_flag	status_code	wbs_short_name	wbs_name	parent_wbs_id	ev_user_pct	ev_etc_user_value	orig_cost	indep_remain_total_cost	indep_remain_work_qty	ev_compute_type	ev_etc_compute_type
+%R	201000	200001	10	1	Y	Y	WS_Open	3D-SCAN-COST-EVM-V3	Cost, Budget and EVM Plan - Automated 3D Object Scanning and Reconstruction System (Phase 1 + Phase 2)		6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201001	200001	20	1	N	Y	WS_Open	1	Human resources and overheads	201000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201101	200001	30	1	N	Y	WS_Open	1	Phase 1 (Jan-May 2027)	201001	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201102	200001	40	1	N	Y	WS_Open	2	Phase 2 (May-Dec 2027)	201001	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201002	200001	50	1	N	Y	WS_Open	2	Engineering equipment	201000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201103	200001	60	1	N	Y	WS_Open	1	Phase 1 (Jan-May 2027)	201002	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201104	200001	70	1	N	Y	WS_Open	2	Phase 2 (May-Dec 2027)	201002	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201003	200001	80	1	N	Y	WS_Open	3	Materials and components	201000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201105	200001	90	1	N	Y	WS_Open	1	Phase 1 (Jan-May 2027)	201003	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201106	200001	100	1	N	Y	WS_Open	2	Phase 2 (May-Dec 2027)	201003	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201004	200001	110	1	N	Y	WS_Open	4	Software and licences	201000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201107	200001	120	1	N	Y	WS_Open	1	Phase 1 (Jan-May 2027)	201004	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201108	200001	130	1	N	Y	WS_Open	2	Phase 2 (May-Dec 2027)	201004	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201005	200001	140	1	N	Y	WS_Open	5	Transportation and logistics	201000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201109	200001	150	1	N	Y	WS_Open	2	Phase 2 (May-Dec 2027)	201005	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201006	200001	160	1	N	Y	WS_Open	6	Installation and implementation	201000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201110	200001	170	1	N	Y	WS_Open	1	Phase 1 (Jan-May 2027)	201006	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201111	200001	180	1	N	Y	WS_Open	2	Phase 2 (May-Dec 2027)	201006	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201007	200001	190	1	N	Y	WS_Open	7	Testing and quality assurance	201000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201112	200001	200	1	N	Y	WS_Open	1	Phase 1 (Jan-May 2027)	201007	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201113	200001	210	1	N	Y	WS_Open	2	Phase 2 (May-Dec 2027)	201007	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201008	200001	220	1	N	Y	WS_Open	8	Maintenance	201000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201114	200001	230	1	N	Y	WS_Open	2	Phase 2 (May-Dec 2027)	201008	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201009	200001	240	1	N	Y	WS_Open	9	Financing	201000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201115	200001	250	1	N	Y	WS_Open	2	Phase 2 (May-Dec 2027)	201009	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201010	200001	260	1	N	Y	WS_Open	10	Contingency reserve	201000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201116	200001	270	1	N	Y	WS_Open	1	Phase 1 (Jan-May 2027)	201010	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201117	200001	280	1	N	Y	WS_Open	2	Phase 2 (May-Dec 2027)	201010	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%R	201050	200001	290	1	N	Y	WS_Open	11	EVM checkpoints (PV baseline curve, monthly)	201000	6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%T	TASK
+%F	task_id	proj_id	wbs_id	clndr_id	phys_complete_pct	rev_fdbk_flag	est_wt	lock_plan_flag	auto_compute_act_flag	complete_pct_type	task_type	duration_type	status_code	task_code	task_name	remain_drtn_hr_cnt	target_drtn_hr_cnt	target_work_qty	remain_work_qty	act_work_qty	cstr_date	cstr_type	act_start_date	act_end_date	early_start_date	early_end_date	restart_date	reend_date	target_start_date	target_end_date	priority_type
+%R	210011	200001	201101	200001	97	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-001	[Phase 1] Hussain Ali labour (notional)	21	712	0	0	0			2027-01-05 08:00		2027-01-05 08:00	2027-09-03 17:00	2027-09-01 08:00	2027-09-03 17:00	2027-01-01 08:00	2027-05-07 17:00	PT_Normal
+%R	210012	200001	201101	200001	99	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-002	[Phase 1] Abdullah Haseeb labour (notional)	8	752	0	0	0			2027-01-06 08:00		2027-01-06 08:00	2027-09-01 17:00	2027-09-01 08:00	2027-09-01 17:00	2027-01-01 08:00	2027-05-14 17:00	PT_Normal
+%R	210013	200001	201101	200001	92	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-003	[Phase 1] Overheads: internet, utilities, PC power	60	752	0	0	0			2027-01-06 08:00		2027-01-06 08:00	2027-09-10 17:00	2027-09-01 08:00	2027-09-10 17:00	2027-01-01 08:00	2027-05-14 17:00	PT_Normal
+%R	210014	200001	201102	200001	49	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-004	[Phase 2] Overheads 2027: internet, utilities, PC power (per month)	449	880	0	0	0			2027-07-06 08:00		2027-07-06 08:00	2027-11-18 17:00	2027-09-01 08:00	2027-11-18 17:00	2027-07-06 08:00	2027-12-06 17:00	PT_Normal
+%R	210015	200001	201102	200001	55	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-005	[Phase 2] Hussain Ali labour (notional)	576	1280	0	0	0			2027-05-17 08:00		2027-05-17 08:00	2027-12-09 17:00	2027-09-01 08:00	2027-12-09 17:00	2027-05-17 08:00	2027-12-24 17:00	PT_Normal
+%R	210016	200001	201102	200001	57	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-006	[Phase 2] Abdullah Haseeb labour (notional)	550	1280	0	0	0			2027-05-14 08:00		2027-05-14 08:00	2027-12-06 17:00	2027-09-01 08:00	2027-12-06 17:00	2027-05-17 08:00	2027-12-24 17:00	PT_Normal
+%R	210017	200001	201103	200001	100	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Complete	C-007	[Phase 1] Arduino Uno R3	0	56	0	0	0			2027-01-05 08:00	2027-01-07 17:00	2027-01-05 08:00	2027-01-07 17:00			2027-01-01 08:00	2027-01-11 17:00	PT_Normal
+%R	210018	200001	201103	200001	100	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Complete	C-008	[Phase 1] Stepper motor C8413-901 (1.8 deg)	0	56	0	0	0			2027-01-04 08:00	2027-01-08 17:00	2027-01-04 08:00	2027-01-08 17:00			2027-01-01 08:00	2027-01-11 17:00	PT_Normal
+%R	210019	200001	201103	200001	92	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-009	[Phase 1] 1080p USB webcam	3	40	0	0	0			2027-01-22 08:00		2027-01-22 08:00	2027-09-01 17:00	2027-09-01 08:00	2027-09-01 17:00	2027-01-21 08:00	2027-01-27 17:00	PT_Normal
+%R	210020	200001	201104	200001	100	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Complete	C-010	[Phase 2] Raspberry Pi 5 (4 GB)	0	120	0	0	0			2027-07-01 08:00	2027-07-21 17:00	2027-07-01 08:00	2027-07-21 17:00			2027-07-05 08:00	2027-07-23 17:00	PT_Normal
+%R	210021	200001	201104	200001	96	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-011	[Phase 2] Raspberry Pi Camera Module 3	5	120	0	0	0			2027-07-02 08:00		2027-07-02 08:00	2027-09-01 17:00	2027-09-01 08:00	2027-09-01 17:00	2027-07-05 08:00	2027-07-23 17:00	PT_Normal
+%R	210022	200001	201105	200001	95	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-012	[Phase 1] A4988 stepper driver + heatsink	3	56	0	0	0			2027-01-01 08:00		2027-01-01 08:00	2027-09-01 17:00	2027-09-01 08:00	2027-09-01 17:00	2027-01-01 08:00	2027-01-11 17:00	PT_Normal
+%R	210023	200001	201105	200001	100	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Complete	C-013	[Phase 1] 12 V DC power adapter	0	56	0	0	0			2027-01-01 08:00	2027-01-13 17:00	2027-01-01 08:00	2027-01-13 17:00			2027-01-01 08:00	2027-01-11 17:00	PT_Normal
+%R	210024	200001	201105	200001	97	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-014	[Phase 1] Breadboard, wiring and connectors	2	56	0	0	0			2027-01-01 08:00		2027-01-01 08:00	2027-09-01 17:00	2027-09-01 08:00	2027-09-01 17:00	2027-01-01 08:00	2027-01-11 17:00	PT_Normal
+%R	210025	200001	201105	200001	100	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Complete	C-015	[Phase 1] PLA filament (turntable, mount)	0	56	0	0	0			2027-01-15 08:00	2027-01-21 17:00	2027-01-15 08:00	2027-01-21 17:00			2027-01-12 08:00	2027-01-20 17:00	PT_Normal
+%R	210026	200001	201105	200001	100	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Complete	C-016	[Phase 1] LED diffused lighting	0	56	0	0	0			2027-01-14 08:00	2027-01-19 17:00	2027-01-14 08:00	2027-01-19 17:00			2027-01-12 08:00	2027-01-20 17:00	PT_Normal
+%R	210027	200001	201105	200001	97	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-017	[Phase 1] Bearings and shaft assembly	2	56	0	0	0			2027-01-11 08:00		2027-01-11 08:00	2027-09-01 17:00	2027-09-01 08:00	2027-09-01 17:00	2027-01-12 08:00	2027-01-20 17:00	PT_Normal
+%R	210028	200001	201106	200001	91	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-018	[Phase 2] 5 V / 5 A USB-C power supply	11	120	0	0	0			2027-07-01 08:00		2027-07-01 08:00	2027-09-02 17:00	2027-09-01 08:00	2027-09-02 17:00	2027-07-05 08:00	2027-07-23 17:00	PT_Normal
+%R	210029	200001	201106	200001	88	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-019	[Phase 2] GT2 belt and pulley set (3:1)	14	120	0	0	0			2027-07-02 08:00		2027-07-02 08:00	2027-09-02 17:00	2027-09-01 08:00	2027-09-02 17:00	2027-07-05 08:00	2027-07-23 17:00	PT_Normal
+%R	210030	200001	201106	200001	96	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-020	[Phase 2] 200 mm turntable plate	5	120	0	0	0			2027-07-02 08:00		2027-07-02 08:00	2027-09-01 17:00	2027-09-01 08:00	2027-09-01 17:00	2027-07-05 08:00	2027-07-23 17:00	PT_Normal
+%R	210031	200001	201106	200001	64	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-021	[Phase 2] Filament for replicas (per kg)	222	616	0	0	0			2027-07-02 08:00		2027-07-02 08:00	2027-10-08 17:00	2027-09-01 08:00	2027-10-08 17:00	2027-07-05 08:00	2027-10-19 17:00	PT_Normal
+%R	210032	200001	201107	200001	100	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Complete	C-022	[Phase 1] Open-source software (COLMAP, OpenMVS, FreeCAD, Python)	0	440	0	0	0			2027-01-28 08:00	2027-04-14 17:00	2027-01-28 08:00	2027-04-14 17:00			2027-01-28 08:00	2027-04-16 17:00	PT_Normal
+%R	210033	200001	201108	200001	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_NotStart	C-023	[Phase 2] Cloud GPU compute (optional)	96	96	0	0	0	2027-10-27 08:00	CS_MSOA			2027-10-27 08:00	2027-11-11 17:00			2027-10-27 08:00	2027-11-11 17:00	PT_Normal
+%R	210034	200001	201109	200001	88	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-024	[Phase 2] Transport - component sourcing trip	34	280	0	0	0			2027-06-07 08:00		2027-06-07 08:00	2027-09-07 17:00	2027-09-01 08:00	2027-09-07 17:00	2027-06-02 08:00	2027-07-20 17:00	PT_Normal
+%R	210035	200001	201110	200001	98	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-025	[Phase 1] White enclosure panels	1	56	0	0	0			2027-01-12 08:00		2027-01-12 08:00	2027-09-01 17:00	2027-09-01 08:00	2027-09-01 17:00	2027-01-12 08:00	2027-01-20 17:00	PT_Normal
+%R	210036	200001	201111	200001	54	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-026	[Phase 2] Enclosure materials (extrusion, panels, matte interior)	44	96	0	0	0			2027-08-25 08:00		2027-08-25 08:00	2027-09-08 17:00	2027-09-01 08:00	2027-09-08 17:00	2027-08-25 08:00	2027-09-09 17:00	PT_Normal
+%R	210037	200001	201111	200001	28	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-027	[Phase 2] Local fabrication shop - enclosure cutting (service)	69	96	0	0	0			2027-08-23 08:00		2027-08-23 08:00	2027-09-13 17:00	2027-09-01 08:00	2027-09-13 17:00	2027-08-25 08:00	2027-09-09 17:00	PT_Normal
+%R	210038	200001	201112	200001	99	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-028	[Phase 1] Test objects and consumables (T7)	2	160	0	0	0			2027-04-06 08:00		2027-04-06 08:00	2027-09-01 17:00	2027-09-01 08:00	2027-09-01 17:00	2027-04-01 08:00	2027-04-28 17:00	PT_Normal
+%R	210039	200001	201113	200001	100	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Complete	C-029	[Phase 2] Calibration target (ChArUco board, rigid)	0	64	0	0	0			2027-08-17 08:00	2027-08-25 17:00	2027-08-17 08:00	2027-08-25 17:00			2027-08-12 08:00	2027-08-23 17:00	PT_Normal
+%R	210040	200001	201113	200001	84	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-030	[Phase 2] Test objects (metal, plastic, ceramic)	58	360	0	0	0			2027-07-05 08:00		2027-07-05 08:00	2027-09-10 17:00	2027-09-01 08:00	2027-09-10 17:00	2027-07-05 08:00	2027-09-03 17:00	PT_Normal
+%R	210041	200001	201113	200001	100	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Complete	C-031	[Phase 2] Digital vernier caliper (0.01 mm)	0	96	0	0	0			2027-07-07 08:00	2027-07-21 17:00	2027-07-07 08:00	2027-07-21 17:00			2027-07-05 08:00	2027-07-20 17:00	PT_Normal
+%R	210042	200001	201114	200001	100	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Complete	C-032	[Phase 2] Stress-test spares (drivers, bearings)	0	320	0	0	0			2027-07-07 08:00	2027-08-27 17:00	2027-07-07 08:00	2027-08-27 17:00			2027-07-05 08:00	2027-08-27 17:00	PT_Normal
+%R	210043	200001	201114	200001	100	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Complete	C-033	[Phase 2] 3D-printer maintenance kit (nozzle, bed sheet)	0	96	0	0	0			2027-07-01 08:00	2027-07-16 17:00	2027-07-01 08:00	2027-07-16 17:00			2027-07-05 08:00	2027-07-20 17:00	PT_Normal
+%R	210044	200001	201115	200001	91	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Active	C-034	[Phase 2] Financing cost: bank markup + fee (whole loan)	1	8	0	0	0			2027-07-02 08:00		2027-07-02 08:00	2027-09-01 17:00	2027-09-01 08:00	2027-09-01 17:00	2027-06-29 08:00	2027-06-29 17:00	PT_Normal
+%R	210045	200001	201116	200001	100	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_Complete	C-035	[Phase 1] Contingency reserve (10%)	0	8	0	0	0			2027-05-18 08:00	2027-05-18 17:00	2027-05-18 08:00	2027-05-18 17:00			2027-05-14 08:00	2027-05-14 17:00	PT_Normal
+%R	210046	200001	201117	200001	0	N	1	N	N	CP_Phys	TT_Task	DT_FixedDrtn	TK_NotStart	C-036	[Phase 2] Contingency reserve (10%)	8	8	0	0	0	2027-12-24 08:00	CS_MSOA			2027-12-24 08:00	2027-12-24 17:00			2027-12-24 08:00	2027-12-24 17:00	PT_Normal
+%R	210061	200001	201050	200001	100	N	1	N	N	CP_Phys	TT_Mile	DT_FixedDrtn	TK_Complete	EV-00	Cost baseline set: BAC USD 1,808.00 at project start 01-Jan-2027	0	0	0	0	0			2027-01-01 08:00	2027-01-01 08:00	2027-01-01 08:00	2027-01-01 08:00			2027-01-01 08:00	2027-01-01 08:00	PT_Normal
+%R	210062	200001	201050	200001	100	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_Complete	EV-01	EVM checkpoint at month end 2027-01-29 (actual)	0	0	0	0	0			2027-01-29 17:00	2027-01-29 17:00	2027-01-29 17:00	2027-01-29 17:00			2027-01-29 17:00	2027-01-29 17:00	PT_Normal
+%R	210063	200001	201050	200001	100	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_Complete	EV-02	EVM checkpoint at month end 2027-02-26 (actual)	0	0	0	0	0			2027-02-26 17:00	2027-02-26 17:00	2027-02-26 17:00	2027-02-26 17:00			2027-02-26 17:00	2027-02-26 17:00	PT_Normal
+%R	210064	200001	201050	200001	100	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_Complete	EV-03	EVM checkpoint at month end 2027-03-31 (actual)	0	0	0	0	0			2027-03-31 17:00	2027-03-31 17:00	2027-03-31 17:00	2027-03-31 17:00			2027-03-31 17:00	2027-03-31 17:00	PT_Normal
+%R	210065	200001	201050	200001	100	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_Complete	EV-04	EVM checkpoint at month end 2027-04-30 (actual)	0	0	0	0	0			2027-04-30 17:00	2027-04-30 17:00	2027-04-30 17:00	2027-04-30 17:00			2027-04-30 17:00	2027-04-30 17:00	PT_Normal
+%R	210066	200001	201050	200001	100	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_Complete	EV-05	EVM checkpoint at month end 2027-05-31 (actual)	0	0	0	0	0			2027-05-31 17:00	2027-05-31 17:00	2027-05-31 17:00	2027-05-31 17:00			2027-05-31 17:00	2027-05-31 17:00	PT_Normal
+%R	210067	200001	201050	200001	100	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_Complete	EV-06	EVM checkpoint at month end 2027-06-30 (actual)	0	0	0	0	0			2027-06-30 17:00	2027-06-30 17:00	2027-06-30 17:00	2027-06-30 17:00			2027-06-30 17:00	2027-06-30 17:00	PT_Normal
+%R	210068	200001	201050	200001	100	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_Complete	EV-07	EVM checkpoint at month end 2027-07-30 (actual)	0	0	0	0	0			2027-07-30 17:00	2027-07-30 17:00	2027-07-30 17:00	2027-07-30 17:00			2027-07-30 17:00	2027-07-30 17:00	PT_Normal
+%R	210069	200001	201050	200001	100	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_Complete	EV-08	EVM status at data date 2027-08-31 (actual)	0	0	0	0	0			2027-08-31 17:00	2027-08-31 17:00	2027-08-31 17:00	2027-08-31 17:00			2027-08-31 17:00	2027-08-31 17:00	PT_Normal
+%R	210070	200001	201050	200001	0	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_NotStart	EV-09	EVM checkpoint at month end 2027-09-30 (forecast)	0	0	0	0	0	2027-09-30 17:00	CS_MEOA			2027-09-30 17:00	2027-09-30 17:00			2027-09-30 17:00	2027-09-30 17:00	PT_Normal
+%R	210071	200001	201050	200001	0	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_NotStart	EV-10	EVM checkpoint at month end 2027-10-29 (forecast)	0	0	0	0	0	2027-10-29 17:00	CS_MEOA			2027-10-29 17:00	2027-10-29 17:00			2027-10-29 17:00	2027-10-29 17:00	PT_Normal
+%R	210072	200001	201050	200001	0	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_NotStart	EV-11	EVM checkpoint at month end 2027-11-30 (forecast)	0	0	0	0	0	2027-11-30 17:00	CS_MEOA			2027-11-30 17:00	2027-11-30 17:00			2027-11-30 17:00	2027-11-30 17:00	PT_Normal
+%R	210073	200001	201050	200001	0	N	1	N	N	CP_Phys	TT_FinMile	DT_FixedDrtn	TK_NotStart	EV-12	EVM checkpoint at month end 2027-12-24 (forecast)	0	0	0	0	0	2027-12-24 17:00	CS_MEOA			2027-12-24 17:00	2027-12-24 17:00			2027-12-24 17:00	2027-12-24 17:00	PT_Normal
+%T	PROJCOST
+%F	cost_item_id	proj_id	task_id	cost_type_id	cost_name	cost_per_qty	target_qty	act_qty	remain_qty	target_cost	act_cost	remain_cost	auto_compute_act_flag
+%R	230001	200001	210011	1	Budget (Qty x Unit price)	0.95	176	170.72	5.28	167.20	163.78	5.07	N
+%R	230002	200001	210012	1	Budget (Qty x Unit price)	0.95	296	293.04	2.96	281.20	276.32	2.79	N
+%R	230003	200001	210013	2	Budget (Qty x Unit price)	14.25	1	0.92	0.08	14.25	12.12	1.05	N
+%R	230004	200001	210014	2	Budget (Qty x Unit price)	7.13	5	2.45	2.55	35.65	16.51	17.18	N
+%R	230005	200001	210015	1	Budget (Qty x Unit price)	0.95	276.011	151.806	124.205	262.21	138.87	113.61	N
+%R	230006	200001	210016	1	Budget (Qty x Unit price)	0.95	346.232	197.352	148.88	328.92	188.08	141.89	N
+%R	230007	200001	210017	2	Budget (Qty x Unit price)	6.97	1	1	0	6.97	6.85	0.00	N
+%R	230008	200001	210018	2	Budget (Qty x Unit price)	7.92	1	1	0	7.92	7.32	0.00	N
+%R	230009	200001	210019	2	Budget (Qty x Unit price)	19	1	0.92	0.08	19.00	16.10	1.40	N
+%R	230010	200001	210020	2	Budget (Qty x Unit price)	133	1	1	0	133.00	133.87	0.00	N
+%R	230011	200001	210021	2	Budget (Qty x Unit price)	30.08	1	0.96	0.04	30.08	28.33	1.18	N
+%R	230012	200001	210022	2	Budget (Qty x Unit price)	1.58	1	0.95	0.05	1.58	1.57	0.08	N
+%R	230013	200001	210023	2	Budget (Qty x Unit price)	4.75	1	1	0	4.75	4.30	0.00	N
+%R	230014	200001	210024	2	Budget (Qty x Unit price)	3.8	1	0.97	0.03	3.80	3.86	0.12	N
+%R	230015	200001	210025	2	Budget (Qty x Unit price)	11.08	1	1	0	11.08	10.94	0.00	N
+%R	230016	200001	210026	2	Budget (Qty x Unit price)	7.92	1	1	0	7.92	8.33	0.00	N
+%R	230017	200001	210027	2	Budget (Qty x Unit price)	5.7	1	0.97	0.03	5.70	5.43	0.17	N
+%R	230018	200001	210028	2	Budget (Qty x Unit price)	5.7	1	0.91	0.09	5.70	5.24	0.51	N
+%R	230019	200001	210029	2	Budget (Qty x Unit price)	3.8	1	0.88	0.12	3.80	3.50	0.48	N
+%R	230020	200001	210030	2	Budget (Qty x Unit price)	4.75	1	0.96	0.04	4.75	4.89	0.20	N
+%R	230021	200001	210031	2	Budget (Qty x Unit price)	11.08	4	2.56	1.44	44.32	26.95	15.17	N
+%R	230022	200001	210032	1	Budget (Qty x Unit price)	0	3	3	0	0.00	0.00	0.00	N
+%R	230023	200001	210033	2	Budget (Qty x Unit price)	19	1	0	1	19.00	0.00	19.00	N
+%R	230024	200001	210034	2	Budget (Qty x Unit price)	9.5	3	2.64	0.36	28.50	25.08	3.42	N
+%R	230025	200001	210035	2	Budget (Qty x Unit price)	9.5	1	0.98	0.02	9.50	9.38	0.19	N
+%R	230026	200001	210036	2	Budget (Qty x Unit price)	57	1	0.54	0.46	57.00	30.03	25.58	N
+%R	230027	200001	210037	2	Budget (Qty x Unit price)	25.33	1	0.28	0.72	25.33	6.66	17.13	N
+%R	230028	200001	210038	2	Budget (Qty x Unit price)	1.58	3	2.97	0.03	4.74	4.80	0.05	N
+%R	230029	200001	210039	2	Budget (Qty x Unit price)	7.92	1	1	0	7.92	7.22	0.00	N
+%R	230030	200001	210040	2	Budget (Qty x Unit price)	11.08	2	1.68	0.32	22.16	19.90	3.80	N
+%R	230031	200001	210041	2	Budget (Qty x Unit price)	14.25	1	1	0	14.25	15.32	0.00	N
+%R	230032	200001	210042	2	Budget (Qty x Unit price)	12.67	2	2	0	25.34	24.65	0.00	N
+%R	230033	200001	210043	2	Budget (Qty x Unit price)	7.92	1	1	0	7.92	7.88	0.00	N
+%R	230034	200001	210044	2	Budget (Qty x Unit price)	29.48	1	0.91	0.09	29.48	27.77	2.74	N
+%R	230035	200001	210045	3	Budget (Qty x Unit price)	1	60.8	60.8	0	60.80	38.95	0.00	N
+%R	230036	200001	210046	3	Budget (Qty x Unit price)	1	116.26	0	116.26	116.26	0.00	116.26	N
+%T	TASKMEMO
+%F	memo_id	proj_id	task_id	memo_type_id	task_memo
+%R	140001	200001	210011	1	Phase 1 | unit: hours | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 97% complete, actual cost $163.78 (illustrative random data - replace with real actuals).
+%R	140002	200001	210012	1	Phase 1 | unit: hours | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 99% complete, actual cost $276.32 (illustrative random data - replace with real actuals).
+%R	140003	200001	210013	1	Phase 1 | unit: lot | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 92% complete, actual cost $12.12 (illustrative random data - replace with real actuals).
+%R	140004	200001	210014	1	Phase 2 | unit: month | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 49% complete, actual cost $16.51 (illustrative random data - replace with real actuals).
+%R	140005	200001	210015	1	Phase 2 | unit: hours | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 55% complete, actual cost $138.87 (illustrative random data - replace with real actuals).
+%R	140006	200001	210016	1	Phase 2 | unit: hours | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 57% complete, actual cost $188.08 (illustrative random data - replace with real actuals).
+%R	140007	200001	210017	1	Phase 1 | unit: lot | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 100% complete, actual cost $6.85 (illustrative random data - replace with real actuals).
+%R	140008	200001	210018	1	Phase 1 | unit: lot | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 100% complete, actual cost $7.32 (illustrative random data - replace with real actuals).
+%R	140009	200001	210019	1	Phase 1 | unit: lot | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 92% complete, actual cost $16.10 (illustrative random data - replace with real actuals).
+%R	140010	200001	210020	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 100% complete, actual cost $133.87 (illustrative random data - replace with real actuals).
+%R	140011	200001	210021	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 96% complete, actual cost $28.33 (illustrative random data - replace with real actuals).
+%R	140012	200001	210022	1	Phase 1 | unit: lot | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 95% complete, actual cost $1.57 (illustrative random data - replace with real actuals).
+%R	140013	200001	210023	1	Phase 1 | unit: lot | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 100% complete, actual cost $4.30 (illustrative random data - replace with real actuals).
+%R	140014	200001	210024	1	Phase 1 | unit: lot | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 97% complete, actual cost $3.86 (illustrative random data - replace with real actuals).
+%R	140015	200001	210025	1	Phase 1 | unit: lot | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 100% complete, actual cost $10.94 (illustrative random data - replace with real actuals).
+%R	140016	200001	210026	1	Phase 1 | unit: lot | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 100% complete, actual cost $8.33 (illustrative random data - replace with real actuals).
+%R	140017	200001	210027	1	Phase 1 | unit: lot | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 97% complete, actual cost $5.43 (illustrative random data - replace with real actuals).
+%R	140018	200001	210028	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 91% complete, actual cost $5.24 (illustrative random data - replace with real actuals).
+%R	140019	200001	210029	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 88% complete, actual cost $3.50 (illustrative random data - replace with real actuals).
+%R	140020	200001	210030	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 96% complete, actual cost $4.89 (illustrative random data - replace with real actuals).
+%R	140021	200001	210031	1	Phase 2 | unit: kg | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 64% complete, actual cost $26.95 (illustrative random data - replace with real actuals).
+%R	140022	200001	210032	1	Phase 1 | unit: lot | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 100% complete, actual cost $0.00 (illustrative random data - replace with real actuals).
+%R	140023	200001	210033	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 0% complete, actual cost $0.00 (illustrative random data - replace with real actuals).
+%R	140024	200001	210034	1	Phase 2 | unit: trip | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 88% complete, actual cost $25.08 (illustrative random data - replace with real actuals).
+%R	140025	200001	210035	1	Phase 1 | unit: lot | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 98% complete, actual cost $9.38 (illustrative random data - replace with real actuals).
+%R	140026	200001	210036	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 54% complete, actual cost $30.03 (illustrative random data - replace with real actuals).
+%R	140027	200001	210037	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 28% complete, actual cost $6.66 (illustrative random data - replace with real actuals).
+%R	140028	200001	210038	1	Phase 1 | unit: lot | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 99% complete, actual cost $4.80 (illustrative random data - replace with real actuals).
+%R	140029	200001	210039	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 100% complete, actual cost $7.22 (illustrative random data - replace with real actuals).
+%R	140030	200001	210040	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 84% complete, actual cost $19.90 (illustrative random data - replace with real actuals).
+%R	140031	200001	210041	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 100% complete, actual cost $15.32 (illustrative random data - replace with real actuals).
+%R	140032	200001	210042	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 100% complete, actual cost $24.65 (illustrative random data - replace with real actuals).
+%R	140033	200001	210043	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 100% complete, actual cost $7.88 (illustrative random data - replace with real actuals).
+%R	140034	200001	210044	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 91% complete, actual cost $27.77 (illustrative random data - replace with real actuals).
+%R	140035	200001	210045	1	Phase 1 | unit: lot | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 100% complete, actual cost $38.95 (illustrative random data - replace with real actuals).
+%R	140036	200001	210046	1	Phase 2 | unit: USD | Budget tied to the master schedule (USD). ESTIMATE - replace with quotation or receipt. | Sample progress at 31-Aug-2027: 0% complete, actual cost $0.00 (illustrative random data - replace with real actuals).
+%R	140037	200001	210061	1	Baseline: PV=EV=AC=0 at the project start. Cost baseline = sum of all cost lines (BAC).
+%R	140038	200001	210062	1	Actual cumulative PV / EV / AC to this date (illustrative sample progress).
+%R	140039	200001	210063	1	Actual cumulative PV / EV / AC to this date (illustrative sample progress).
+%R	140040	200001	210064	1	Actual cumulative PV / EV / AC to this date (illustrative sample progress).
+%R	140041	200001	210065	1	Actual cumulative PV / EV / AC to this date (illustrative sample progress).
+%R	140042	200001	210066	1	Actual cumulative PV / EV / AC to this date (illustrative sample progress).
+%R	140043	200001	210067	1	Actual cumulative PV / EV / AC to this date (illustrative sample progress).
+%R	140044	200001	210068	1	Actual cumulative PV / EV / AC to this date (illustrative sample progress).
+%R	140045	200001	210069	1	Actual cumulative PV / EV / AC to this date (illustrative sample progress).
+%R	140046	200001	210070	1	Forecast: remaining work earned in line with the plan; remaining cost = sum of the activity ETCs, so the last checkpoint equals the sum of activity EACs.
+%R	140047	200001	210071	1	Forecast: remaining work earned in line with the plan; remaining cost = sum of the activity ETCs, so the last checkpoint equals the sum of activity EACs.
+%R	140048	200001	210072	1	Forecast: remaining work earned in line with the plan; remaining cost = sum of the activity ETCs, so the last checkpoint equals the sum of activity EACs.
+%R	140049	200001	210073	1	Forecast: remaining work earned in line with the plan; remaining cost = sum of the activity ETCs, so the last checkpoint equals the sum of activity EACs.
+%T	WBSMEMO
+%F	wbs_memo_id	proj_id	wbs_id	memo_type_id	wbs_memo
+%R	150001	200001	201000	1	<HTML><BODY>Industry-style cost, budget and EVM plan for the 3D scanning project (Phase 1 + Phase 2), 01-Jan-2027 to 24-Dec-2027. BAC = USD 1,808.00, reconciled line by line to the resource assignments of the master schedule (labour is notional book cost; reserves hold 10%). Structure: cost category (major activity) > Phase > cost item (activity with an Expense). EV/AC to be entered at each status date. Control-cost formulas: VAR=BAC-AC; EV=% complete x BAC; CV=EV-AC; SV=EV-PV; CPI=EV/AC; SPI=EV/PV; EAC=BAC/CPI; ETC=EAC-AC; VAC=BAC-EAC. ILLUSTRATIVE STATUS at data date 31-Aug-2027: progress (% complete), actual cost and dates are random SAMPLE data - Phase 1 almost complete, Phase 2 partly done - generated so the formulas can be demonstrated; replace with real actuals. Activities not yet started have no progress, so CPI/SPI/CPIC show the neutral value 1.00. Crash analysis: max 25% compression; slope = premium x (cost / duration) per day saved (labour overtime +50%, purchases +25% express); Rs fields use 1 USD = Rs 276.55 (Rs 5 lakh = USD 1,808) for reference only. All costs are ESTIMATES - replace with quotations and receipts.</BODY></HTML>
+%R	150002	200001	201001	1	<HTML><BODY>Cost category (budget structure)</BODY></HTML>
+%R	150003	200001	201002	1	<HTML><BODY>Cost category (budget structure)</BODY></HTML>
+%R	150004	200001	201003	1	<HTML><BODY>Cost category (budget structure)</BODY></HTML>
+%R	150005	200001	201004	1	<HTML><BODY>Cost category (budget structure)</BODY></HTML>
+%R	150006	200001	201005	1	<HTML><BODY>Cost category (budget structure)</BODY></HTML>
+%R	150007	200001	201006	1	<HTML><BODY>Cost category (budget structure)</BODY></HTML>
+%R	150008	200001	201007	1	<HTML><BODY>Cost category (budget structure)</BODY></HTML>
+%R	150009	200001	201008	1	<HTML><BODY>Cost category (budget structure)</BODY></HTML>
+%R	150010	200001	201009	1	<HTML><BODY>Cost category (budget structure)</BODY></HTML>
+%R	150011	200001	201010	1	<HTML><BODY>Cost category (budget structure)</BODY></HTML>
+%R	150012	200001	201050	1	<HTML><BODY>PV = linear distribution of each cost line over its working days (window = dates of the master-schedule activities that use it). Checkpoints up to the 31-Aug-2027 data date hold cumulative actual PV/EV/AC (illustrative sample data); later checkpoints are forecasts (remaining cost = sum of activity ETCs). CPI = monthly efficiency, CPIC = cumulative efficiency.</BODY></HTML>
+%T	UDFVALUE
+%F	udf_type_id	fk_id	proj_id	udf_date	udf_number	udf_text	udf_code_id
+%R	260001	210011	200001			C-001	
+%R	260002	210011	200001			Human resources and overheads	
+%R	260003	210011	200001			Book cost	
+%R	260004	210011	200001			Variable	
+%R	260005	210011	200001			Budget	
+%R	260006	210011	200001		176		
+%R	260007	210011	200001		0.95		
+%R	260008	210011	200001		167.20		
+%R	260012	210011	200001			Phase 1	
+%R	260013	210011	200001		9.25		
+%R	260009	210011	200001		167.20		
+%R	260010	210011	200001		162.18		
+%R	260011	210011	200001		163.78		
+%R	260015	210011	200001		0.9902		
+%R	260016	210011	200001		0.9902		
+%R	260019	210011	200001		-1.60		
+%R	260020	210011	200001		-1.65		
+%R	260023	210011	200001		167.20		
+%R	260024	210011	200001		3.42		
+%R	260025	210011	200001		-5.02		
+%R	260026	210011	200001		0.9700		
+%R	260027	210011	200001		168.85		
+%R	260028	210011	200001		5.07		
+%R	260017	210011	200001			Not crashable (remaining duration under 4 d)	
+%R	260018	210011	200001		0.00		
+%R	260021	210011	200001		262.72		
+%R	260022	210011	200001			80	
+%R	260001	210012	200001			C-002	
+%R	260002	210012	200001			Human resources and overheads	
+%R	260003	210012	200001			Book cost	
+%R	260004	210012	200001			Variable	
+%R	260005	210012	200001			Budget	
+%R	260006	210012	200001		296		
+%R	260007	210012	200001		0.95		
+%R	260008	210012	200001		281.20		
+%R	260012	210012	200001			Phase 1	
+%R	260013	210012	200001		15.55		
+%R	260009	210012	200001		281.20		
+%R	260010	210012	200001		278.39		
+%R	260011	210012	200001		276.32		
+%R	260015	210012	200001		1.0075		
+%R	260016	210012	200001		1.0075		
+%R	260019	210012	200001		2.07		
+%R	260020	210012	200001		2.09		
+%R	260023	210012	200001		281.20		
+%R	260024	210012	200001		4.88		
+%R	260025	210012	200001		-2.81		
+%R	260026	210012	200001		0.9900		
+%R	260027	210012	200001		279.11		
+%R	260028	210012	200001		2.79		
+%R	260017	210012	200001			Not crashable (remaining duration under 4 d)	
+%R	260018	210012	200001		0.00		
+%R	260021	210012	200001		262.72		
+%R	260022	210012	200001			82	
+%R	260001	210013	200001			C-003	
+%R	260002	210013	200001			Human resources and overheads	
+%R	260003	210013	200001			Cash cost	
+%R	260004	210013	200001			Variable	
+%R	260005	210013	200001			Budget	
+%R	260006	210013	200001		1		
+%R	260007	210013	200001		14.25		
+%R	260008	210013	200001		14.25		
+%R	260012	210013	200001			Phase 1	
+%R	260013	210013	200001		0.79		
+%R	260009	210013	200001		14.25		
+%R	260010	210013	200001		13.11		
+%R	260011	210013	200001		12.12		
+%R	260015	210013	200001		1.0817		
+%R	260016	210013	200001		1.0817		
+%R	260019	210013	200001		0.99		
+%R	260020	210013	200001		1.08		
+%R	260023	210013	200001		14.25		
+%R	260024	210013	200001		2.13		
+%R	260025	210013	200001		-1.14		
+%R	260026	210013	200001		0.9200		
+%R	260027	210013	200001		13.17		
+%R	260028	210013	200001		1.05		
+%R	260017	210013	200001			Not crashable (time-based overhead)	
+%R	260018	210013	200001		0.00		
+%R	260021	210013	200001		3940.82		
+%R	260022	210013	200001			75	
+%R	260001	210014	200001			C-004	
+%R	260002	210014	200001			Human resources and overheads	
+%R	260003	210014	200001			Cash cost	
+%R	260004	210014	200001			Variable	
+%R	260005	210014	200001			Budget	
+%R	260006	210014	200001		5		
+%R	260007	210014	200001		7.13		
+%R	260008	210014	200001		35.65		
+%R	260012	210014	200001			Phase 2	
+%R	260013	210014	200001		1.97		
+%R	260009	210014	200001		13.29		
+%R	260010	210014	200001		17.47		
+%R	260011	210014	200001		16.51		
+%R	260015	210014	200001		1.0581		
+%R	260016	210014	200001		1.0581		
+%R	260019	210014	200001		0.96		
+%R	260020	210014	200001		1.96		
+%R	260023	210014	200001		35.65		
+%R	260024	210014	200001		19.14		
+%R	260025	210014	200001		4.18		
+%R	260026	210014	200001		1.3145		
+%R	260027	210014	200001		33.69		
+%R	260028	210014	200001		17.18		
+%R	260017	210014	200001			Not crashable (time-based overhead)	
+%R	260018	210014	200001		0.00		
+%R	260021	210014	200001		1971.79		
+%R	260022	210014	200001			26	
+%R	260001	210015	200001			C-005	
+%R	260002	210015	200001			Human resources and overheads	
+%R	260003	210015	200001			Book cost	
+%R	260004	210015	200001			Variable	
+%R	260005	210015	200001			Budget	
+%R	260006	210015	200001		276.011		
+%R	260007	210015	200001		0.95		
+%R	260008	210015	200001		262.21		
+%R	260012	210015	200001			Phase 2	
+%R	260013	210015	200001		14.50		
+%R	260009	210015	200001		126.19		
+%R	260010	210015	200001		144.22		
+%R	260011	210015	200001		138.87		
+%R	260015	210015	200001		1.0385		
+%R	260016	210015	200001		1.0385		
+%R	260019	210015	200001		5.35		
+%R	260020	210015	200001		9.73		
+%R	260023	210015	200001		262.21		
+%R	260024	210015	200001		123.34		
+%R	260025	210015	200001		18.03		
+%R	260026	210015	200001		1.1429		
+%R	260027	210015	200001		252.48		
+%R	260028	210015	200001		113.61		
+%R	260017	210015	200001			Crash 72->54 d (-18 d) via overtime (+50%/day): +$14.22 = $127.83	
+%R	260018	210015	200001		0.79		
+%R	260021	210015	200001		262.72		
+%R	260022	210015	200001			11	
+%R	260001	210016	200001			C-006	
+%R	260002	210016	200001			Human resources and overheads	
+%R	260003	210016	200001			Book cost	
+%R	260004	210016	200001			Variable	
+%R	260005	210016	200001			Budget	
+%R	260006	210016	200001		346.232		
+%R	260007	210016	200001		0.95		
+%R	260008	210016	200001		328.92		
+%R	260012	210016	200001			Phase 2	
+%R	260013	210016	200001		18.19		
+%R	260009	210016	200001		158.29		
+%R	260010	210016	200001		187.48		
+%R	260011	210016	200001		188.08		
+%R	260015	210016	200001		0.9968		
+%R	260016	210016	200001		0.9968		
+%R	260019	210016	200001		-0.60		
+%R	260020	210016	200001		-1.05		
+%R	260023	210016	200001		328.92		
+%R	260024	210016	200001		140.84		
+%R	260025	210016	200001		29.19		
+%R	260026	210016	200001		1.1844		
+%R	260027	210016	200001		329.97		
+%R	260028	210016	200001		141.89		
+%R	260017	210016	200001			Crash 69->52 d (-17 d) via overtime (+50%/day): +$17.51 = $159.40	
+%R	260018	210016	200001		1.03		
+%R	260021	210016	200001		262.72		
+%R	260022	210016	200001			14	
+%R	260001	210017	200001			C-007	
+%R	260002	210017	200001			Engineering equipment	
+%R	260003	210017	200001			Cash cost	
+%R	260004	210017	200001			Fixed	
+%R	260005	210017	200001			Budget	
+%R	260006	210017	200001		1		
+%R	260007	210017	200001		6.97		
+%R	260008	210017	200001		6.97		
+%R	260012	210017	200001			Phase 1	
+%R	260013	210017	200001		0.39		
+%R	260009	210017	200001		6.97		
+%R	260010	210017	200001		6.97		
+%R	260011	210017	200001		6.85		
+%R	260015	210017	200001		1.0175		
+%R	260016	210017	200001		1.0175		
+%R	260019	210017	200001		0.12		
+%R	260020	210017	200001		0.12		
+%R	260023	210017	200001		6.97		
+%R	260024	210017	200001		0.12		
+%R	260025	210017	200001		0.00		
+%R	260026	210017	200001		1.0000		
+%R	260027	210017	200001		6.85		
+%R	260028	210017	200001		0.00		
+%R	260017	210017	200001			Not applicable (activity complete)	
+%R	260018	210017	200001		0.00		
+%R	260021	210017	200001		1927.54		
+%R	260022	210017	200001			0	
+%R	260001	210018	200001			C-008	
+%R	260002	210018	200001			Engineering equipment	
+%R	260003	210018	200001			Cash cost	
+%R	260004	210018	200001			Fixed	
+%R	260005	210018	200001			Budget	
+%R	260006	210018	200001		1		
+%R	260007	210018	200001		7.92		
+%R	260008	210018	200001		7.92		
+%R	260012	210018	200001			Phase 1	
+%R	260013	210018	200001		0.44		
+%R	260009	210018	200001		7.92		
+%R	260010	210018	200001		7.92		
+%R	260011	210018	200001		7.32		
+%R	260015	210018	200001		1.0820		
+%R	260016	210018	200001		1.0820		
+%R	260019	210018	200001		0.60		
+%R	260020	210018	200001		0.60		
+%R	260023	210018	200001		7.92		
+%R	260024	210018	200001		0.60		
+%R	260025	210018	200001		0.00		
+%R	260026	210018	200001		1.0000		
+%R	260027	210018	200001		7.32		
+%R	260028	210018	200001		0.00		
+%R	260017	210018	200001			Not applicable (activity complete)	
+%R	260018	210018	200001		0.00		
+%R	260021	210018	200001		2190.27		
+%R	260022	210018	200001			0	
+%R	260001	210019	200001			C-009	
+%R	260002	210019	200001			Engineering equipment	
+%R	260003	210019	200001			Cash cost	
+%R	260004	210019	200001			Fixed	
+%R	260005	210019	200001			Budget	
+%R	260006	210019	200001		1		
+%R	260007	210019	200001		19		
+%R	260008	210019	200001		19.00		
+%R	260012	210019	200001			Phase 1	
+%R	260013	210019	200001		1.05		
+%R	260009	210019	200001		19.00		
+%R	260010	210019	200001		17.48		
+%R	260011	210019	200001		16.10		
+%R	260015	210019	200001		1.0857		
+%R	260016	210019	200001		1.0857		
+%R	260019	210019	200001		1.38		
+%R	260020	210019	200001		1.50		
+%R	260023	210019	200001		19.00		
+%R	260024	210019	200001		2.90		
+%R	260025	210019	200001		-1.52		
+%R	260026	210019	200001		0.9200		
+%R	260027	210019	200001		17.50		
+%R	260028	210019	200001		1.40		
+%R	260017	210019	200001			Not crashable (remaining duration under 4 d)	
+%R	260018	210019	200001		0.00		
+%R	260021	210019	200001		5254.42		
+%R	260022	210019	200001			82	
+%R	260001	210020	200001			C-010	
+%R	260002	210020	200001			Engineering equipment	
+%R	260003	210020	200001			Cash cost	
+%R	260004	210020	200001			Fixed	
+%R	260005	210020	200001			Budget	
+%R	260006	210020	200001		1		
+%R	260007	210020	200001		133		
+%R	260008	210020	200001		133.00		
+%R	260012	210020	200001			Phase 2	
+%R	260013	210020	200001		7.36		
+%R	260009	210020	200001		133.00		
+%R	260010	210020	200001		133.00		
+%R	260011	210020	200001		133.87		
+%R	260015	210020	200001		0.9935		
+%R	260016	210020	200001		0.9935		
+%R	260019	210020	200001		-0.87		
+%R	260020	210020	200001		-0.87		
+%R	260023	210020	200001		133.00		
+%R	260024	210020	200001		-0.87		
+%R	260025	210020	200001		0.00		
+%R	260026	210020	200001		1.0000		
+%R	260027	210020	200001		133.87		
+%R	260028	210020	200001		0.00		
+%R	260017	210020	200001			Not applicable (activity complete)	
+%R	260018	210020	200001		0.00		
+%R	260021	210020	200001		36780.97		
+%R	260022	210020	200001			0	
+%R	260001	210021	200001			C-011	
+%R	260002	210021	200001			Engineering equipment	
+%R	260003	210021	200001			Cash cost	
+%R	260004	210021	200001			Fixed	
+%R	260005	210021	200001			Budget	
+%R	260006	210021	200001		1		
+%R	260007	210021	200001		30.08		
+%R	260008	210021	200001		30.08		
+%R	260012	210021	200001			Phase 2	
+%R	260013	210021	200001		1.66		
+%R	260009	210021	200001		30.08		
+%R	260010	210021	200001		28.88		
+%R	260011	210021	200001		28.33		
+%R	260015	210021	200001		1.0194		
+%R	260016	210021	200001		1.0194		
+%R	260019	210021	200001		0.55		
+%R	260020	210021	200001		0.57		
+%R	260023	210021	200001		30.08		
+%R	260024	210021	200001		1.75		
+%R	260025	210021	200001		-1.20		
+%R	260026	210021	200001		0.9601		
+%R	260027	210021	200001		29.51		
+%R	260028	210021	200001		1.18		
+%R	260017	210021	200001			Not crashable (remaining duration under 4 d)	
+%R	260018	210021	200001		0.00		
+%R	260021	210021	200001		8318.58		
+%R	260022	210021	200001			82	
+%R	260001	210022	200001			C-012	
+%R	260002	210022	200001			Materials and components	
+%R	260003	210022	200001			Cash cost	
+%R	260004	210022	200001			Fixed	
+%R	260005	210022	200001			Budget	
+%R	260006	210022	200001		1		
+%R	260007	210022	200001		1.58		
+%R	260008	210022	200001		1.58		
+%R	260012	210022	200001			Phase 1	
+%R	260013	210022	200001		0.09		
+%R	260009	210022	200001		1.58		
+%R	260010	210022	200001		1.50		
+%R	260011	210022	200001		1.57		
+%R	260015	210022	200001		0.9554		
+%R	260016	210022	200001		0.9554		
+%R	260019	210022	200001		-0.07		
+%R	260020	210022	200001		-0.07		
+%R	260023	210022	200001		1.58		
+%R	260024	210022	200001		0.01		
+%R	260025	210022	200001		-0.08		
+%R	260026	210022	200001		0.9494		
+%R	260027	210022	200001		1.65		
+%R	260028	210022	200001		0.08		
+%R	260017	210022	200001			Not crashable (remaining duration under 4 d)	
+%R	260018	210022	200001		0.00		
+%R	260021	210022	200001		436.95		
+%R	260022	210022	200001			82	
+%R	260001	210023	200001			C-013	
+%R	260002	210023	200001			Materials and components	
+%R	260003	210023	200001			Cash cost	
+%R	260004	210023	200001			Fixed	
+%R	260005	210023	200001			Budget	
+%R	260006	210023	200001		1		
+%R	260007	210023	200001		4.75		
+%R	260008	210023	200001		4.75		
+%R	260012	210023	200001			Phase 1	
+%R	260013	210023	200001		0.26		
+%R	260009	210023	200001		4.75		
+%R	260010	210023	200001		4.75		
+%R	260011	210023	200001		4.30		
+%R	260015	210023	200001		1.1047		
+%R	260016	210023	200001		1.1047		
+%R	260019	210023	200001		0.45		
+%R	260020	210023	200001		0.45		
+%R	260023	210023	200001		4.75		
+%R	260024	210023	200001		0.45		
+%R	260025	210023	200001		0.00		
+%R	260026	210023	200001		1.0000		
+%R	260027	210023	200001		4.30		
+%R	260028	210023	200001		0.00		
+%R	260017	210023	200001			Not applicable (activity complete)	
+%R	260018	210023	200001		0.00		
+%R	260021	210023	200001		1313.61		
+%R	260022	210023	200001			0	
+%R	260001	210024	200001			C-014	
+%R	260002	210024	200001			Materials and components	
+%R	260003	210024	200001			Cash cost	
+%R	260004	210024	200001			Fixed	
+%R	260005	210024	200001			Budget	
+%R	260006	210024	200001		1		
+%R	260007	210024	200001		3.8		
+%R	260008	210024	200001		3.80		
+%R	260012	210024	200001			Phase 1	
+%R	260013	210024	200001		0.21		
+%R	260009	210024	200001		3.80		
+%R	260010	210024	200001		3.69		
+%R	260011	210024	200001		3.86		
+%R	260015	210024	200001		0.9560		
+%R	260016	210024	200001		0.9560		
+%R	260019	210024	200001		-0.17		
+%R	260020	210024	200001		-0.18		
+%R	260023	210024	200001		3.80		
+%R	260024	210024	200001		-0.06		
+%R	260025	210024	200001		-0.11		
+%R	260026	210024	200001		0.9711		
+%R	260027	210024	200001		3.98		
+%R	260028	210024	200001		0.12		
+%R	260017	210024	200001			Not crashable (remaining duration under 4 d)	
+%R	260018	210024	200001		0.00		
+%R	260021	210024	200001		1050.88		
+%R	260022	210024	200001			82	
+%R	260001	210025	200001			C-015	
+%R	260002	210025	200001			Materials and components	
+%R	260003	210025	200001			Cash cost	
+%R	260004	210025	200001			Fixed	
+%R	260005	210025	200001			Budget	
+%R	260006	210025	200001		1		
+%R	260007	210025	200001		11.08		
+%R	260008	210025	200001		11.08		
+%R	260012	210025	200001			Phase 1	
+%R	260013	210025	200001		0.61		
+%R	260009	210025	200001		11.08		
+%R	260010	210025	200001		11.08		
+%R	260011	210025	200001		10.94		
+%R	260015	210025	200001		1.0128		
+%R	260016	210025	200001		1.0128		
+%R	260019	210025	200001		0.14		
+%R	260020	210025	200001		0.14		
+%R	260023	210025	200001		11.08		
+%R	260024	210025	200001		0.14		
+%R	260025	210025	200001		0.00		
+%R	260026	210025	200001		1.0000		
+%R	260027	210025	200001		10.94		
+%R	260028	210025	200001		0.00		
+%R	260017	210025	200001			Not applicable (activity complete)	
+%R	260018	210025	200001		0.00		
+%R	260021	210025	200001		3064.16		
+%R	260022	210025	200001			0	
+%R	260001	210026	200001			C-016	
+%R	260002	210026	200001			Materials and components	
+%R	260003	210026	200001			Cash cost	
+%R	260004	210026	200001			Fixed	
+%R	260005	210026	200001			Budget	
+%R	260006	210026	200001		1		
+%R	260007	210026	200001		7.92		
+%R	260008	210026	200001		7.92		
+%R	260012	210026	200001			Phase 1	
+%R	260013	210026	200001		0.44		
+%R	260009	210026	200001		7.92		
+%R	260010	210026	200001		7.92		
+%R	260011	210026	200001		8.33		
+%R	260015	210026	200001		0.9508		
+%R	260016	210026	200001		0.9508		
+%R	260019	210026	200001		-0.41		
+%R	260020	210026	200001		-0.41		
+%R	260023	210026	200001		7.92		
+%R	260024	210026	200001		-0.41		
+%R	260025	210026	200001		0.00		
+%R	260026	210026	200001		1.0000		
+%R	260027	210026	200001		8.33		
+%R	260028	210026	200001		0.00		
+%R	260017	210026	200001			Not applicable (activity complete)	
+%R	260018	210026	200001		0.00		
+%R	260021	210026	200001		2190.27		
+%R	260022	210026	200001			0	
+%R	260001	210027	200001			C-017	
+%R	260002	210027	200001			Materials and components	
+%R	260003	210027	200001			Cash cost	
+%R	260004	210027	200001			Fixed	
+%R	260005	210027	200001			Budget	
+%R	260006	210027	200001		1		
+%R	260007	210027	200001		5.7		
+%R	260008	210027	200001		5.70		
+%R	260012	210027	200001			Phase 1	
+%R	260013	210027	200001		0.32		
+%R	260009	210027	200001		5.70		
+%R	260010	210027	200001		5.53		
+%R	260011	210027	200001		5.43		
+%R	260015	210027	200001		1.0184		
+%R	260016	210027	200001		1.0184		
+%R	260019	210027	200001		0.10		
+%R	260020	210027	200001		0.10		
+%R	260023	210027	200001		5.70		
+%R	260024	210027	200001		0.27		
+%R	260025	210027	200001		-0.17		
+%R	260026	210027	200001		0.9702		
+%R	260027	210027	200001		5.60		
+%R	260028	210027	200001		0.17		
+%R	260017	210027	200001			Not crashable (remaining duration under 4 d)	
+%R	260018	210027	200001		0.00		
+%R	260021	210027	200001		1576.33		
+%R	260022	210027	200001			82	
+%R	260001	210028	200001			C-018	
+%R	260002	210028	200001			Materials and components	
+%R	260003	210028	200001			Cash cost	
+%R	260004	210028	200001			Fixed	
+%R	260005	210028	200001			Budget	
+%R	260006	210028	200001		1		
+%R	260007	210028	200001		5.7		
+%R	260008	210028	200001		5.70		
+%R	260012	210028	200001			Phase 2	
+%R	260013	210028	200001		0.32		
+%R	260009	210028	200001		5.70		
+%R	260010	210028	200001		5.19		
+%R	260011	210028	200001		5.24		
+%R	260015	210028	200001		0.9905		
+%R	260016	210028	200001		0.9905		
+%R	260019	210028	200001		-0.05		
+%R	260020	210028	200001		-0.05		
+%R	260023	210028	200001		5.70		
+%R	260024	210028	200001		0.46		
+%R	260025	210028	200001		-0.51		
+%R	260026	210028	200001		0.9105		
+%R	260027	210028	200001		5.75		
+%R	260028	210028	200001		0.51		
+%R	260017	210028	200001			Not crashable (remaining duration under 4 d)	
+%R	260018	210028	200001		0.00		
+%R	260021	210028	200001		1576.33		
+%R	260022	210028	200001			81	
+%R	260001	210029	200001			C-019	
+%R	260002	210029	200001			Materials and components	
+%R	260003	210029	200001			Cash cost	
+%R	260004	210029	200001			Fixed	
+%R	260005	210029	200001			Budget	
+%R	260006	210029	200001		1		
+%R	260007	210029	200001		3.8		
+%R	260008	210029	200001		3.80		
+%R	260012	210029	200001			Phase 2	
+%R	260013	210029	200001		0.21		
+%R	260009	210029	200001		3.80		
+%R	260010	210029	200001		3.34		
+%R	260011	210029	200001		3.50		
+%R	260015	210029	200001		0.9543		
+%R	260016	210029	200001		0.9543		
+%R	260019	210029	200001		-0.16		
+%R	260020	210029	200001		-0.18		
+%R	260023	210029	200001		3.80		
+%R	260024	210029	200001		0.30		
+%R	260025	210029	200001		-0.46		
+%R	260026	210029	200001		0.8789		
+%R	260027	210029	200001		3.98		
+%R	260028	210029	200001		0.48		
+%R	260017	210029	200001			Not crashable (remaining duration under 4 d)	
+%R	260018	210029	200001		0.00		
+%R	260021	210029	200001		1050.88		
+%R	260022	210029	200001			81	
+%R	260001	210030	200001			C-020	
+%R	260002	210030	200001			Materials and components	
+%R	260003	210030	200001			Cash cost	
+%R	260004	210030	200001			Fixed	
+%R	260005	210030	200001			Budget	
+%R	260006	210030	200001		1		
+%R	260007	210030	200001		4.75		
+%R	260008	210030	200001		4.75		
+%R	260012	210030	200001			Phase 2	
+%R	260013	210030	200001		0.26		
+%R	260009	210030	200001		4.75		
+%R	260010	210030	200001		4.56		
+%R	260011	210030	200001		4.89		
+%R	260015	210030	200001		0.9325		
+%R	260016	210030	200001		0.9325		
+%R	260019	210030	200001		-0.33		
+%R	260020	210030	200001		-0.34		
+%R	260023	210030	200001		4.75		
+%R	260024	210030	200001		-0.14		
+%R	260025	210030	200001		-0.19		
+%R	260026	210030	200001		0.9600		
+%R	260027	210030	200001		5.09		
+%R	260028	210030	200001		0.20		
+%R	260017	210030	200001			Not crashable (remaining duration under 4 d)	
+%R	260018	210030	200001		0.00		
+%R	260021	210030	200001		1313.61		
+%R	260022	210030	200001			82	
+%R	260001	210031	200001			C-021	
+%R	260002	210031	200001			Materials and components	
+%R	260003	210031	200001			Cash cost	
+%R	260004	210031	200001			Variable	
+%R	260005	210031	200001			Budget	
+%R	260006	210031	200001		4		
+%R	260007	210031	200001		11.08		
+%R	260008	210031	200001		44.32		
+%R	260012	210031	200001			Phase 2	
+%R	260013	210031	200001		2.45		
+%R	260009	210031	200001		24.17		
+%R	260010	210031	200001		28.36		
+%R	260011	210031	200001		26.95		
+%R	260015	210031	200001		1.0523		
+%R	260016	210031	200001		1.0523		
+%R	260019	210031	200001		1.41		
+%R	260020	210031	200001		2.20		
+%R	260023	210031	200001		44.32		
+%R	260024	210031	200001		17.37		
+%R	260025	210031	200001		4.19		
+%R	260026	210031	200001		1.1734		
+%R	260027	210031	200001		42.12		
+%R	260028	210031	200001		15.17		
+%R	260017	210031	200001			Crash 28->21 d (-7 d) via express delivery (+25%/day): +$0.98 = $16.15	
+%R	260018	210031	200001		0.14		
+%R	260021	210031	200001		3064.16		
+%R	260022	210031	200001			55	
+%R	260001	210032	200001			C-022	
+%R	260002	210032	200001			Software and licences	
+%R	260003	210032	200001			Book cost	
+%R	260004	210032	200001			Fixed	
+%R	260005	210032	200001			Budget	
+%R	260006	210032	200001		3		
+%R	260007	210032	200001		0		
+%R	260008	210032	200001		0.00		
+%R	260012	210032	200001			Phase 1	
+%R	260013	210032	200001		0.00		
+%R	260009	210032	200001		0.00		
+%R	260010	210032	200001		0.00		
+%R	260011	210032	200001		0.00		
+%R	260015	210032	200001		1.0000		
+%R	260016	210032	200001		1.0000		
+%R	260019	210032	200001		0.00		
+%R	260020	210032	200001		0.00		
+%R	260023	210032	200001		0.00		
+%R	260024	210032	200001		0.00		
+%R	260025	210032	200001		0.00		
+%R	260026	210032	200001		1.0000		
+%R	260027	210032	200001		0.00		
+%R	260028	210032	200001		0.00		
+%R	260017	210032	200001			Not applicable (activity complete)	
+%R	260018	210032	200001		0.00		
+%R	260021	210032	200001		0.00		
+%R	260022	210032	200001			0	
+%R	260001	210033	200001			C-023	
+%R	260002	210033	200001			Software and licences	
+%R	260003	210033	200001			Cash cost	
+%R	260004	210033	200001			Fixed	
+%R	260005	210033	200001			ROM	
+%R	260006	210033	200001		1		
+%R	260007	210033	200001		19		
+%R	260008	210033	200001		19.00		
+%R	260012	210033	200001			Phase 2	
+%R	260013	210033	200001		1.05		
+%R	260009	210033	200001		0.00		
+%R	260010	210033	200001		0.00		
+%R	260011	210033	200001		0.00		
+%R	260015	210033	200001		1.0000		
+%R	260016	210033	200001		1.0000		
+%R	260019	210033	200001		0.00		
+%R	260020	210033	200001		0.00		
+%R	260023	210033	200001		19.00		
+%R	260024	210033	200001		19.00		
+%R	260025	210033	200001		0.00		
+%R	260026	210033	200001		1.0000		
+%R	260027	210033	200001		19.00		
+%R	260028	210033	200001		19.00		
+%R	260017	210033	200001			Crash 12->9 d (-3 d) via express delivery (+25%/day): +$1.20 = $20.20	
+%R	260018	210033	200001		0.40		
+%R	260021	210033	200001		5254.42		
+%R	260022	210033	200001			31	
+%R	260001	210034	200001			C-024	
+%R	260002	210034	200001			Transportation and logistics	
+%R	260003	210034	200001			Cash cost	
+%R	260004	210034	200001			Variable	
+%R	260005	210034	200001			Budget	
+%R	260006	210034	200001		3		
+%R	260007	210034	200001		9.5		
+%R	260008	210034	200001		28.50		
+%R	260012	210034	200001			Phase 2	
+%R	260013	210034	200001		1.58		
+%R	260009	210034	200001		28.50		
+%R	260010	210034	200001		25.08		
+%R	260011	210034	200001		25.08		
+%R	260015	210034	200001		1.0000		
+%R	260016	210034	200001		1.0000		
+%R	260019	210034	200001		0.00		
+%R	260020	210034	200001		0.00		
+%R	260023	210034	200001		28.50		
+%R	260024	210034	200001		3.42		
+%R	260025	210034	200001		-3.42		
+%R	260026	210034	200001		0.8800		
+%R	260027	210034	200001		28.50		
+%R	260028	210034	200001		3.42		
+%R	260017	210034	200001			Crash 5->4 d (-1 d) via express delivery (+25%/day): +$0.17 = $3.59	
+%R	260018	210034	200001		0.17		
+%R	260021	210034	200001		2627.21		
+%R	260022	210034	200001			78	
+%R	260001	210035	200001			C-025	
+%R	260002	210035	200001			Installation and implementation	
+%R	260003	210035	200001			Cash cost	
+%R	260004	210035	200001			Fixed	
+%R	260005	210035	200001			Budget	
+%R	260006	210035	200001		1		
+%R	260007	210035	200001		9.5		
+%R	260008	210035	200001		9.50		
+%R	260012	210035	200001			Phase 1	
+%R	260013	210035	200001		0.53		
+%R	260009	210035	200001		9.50		
+%R	260010	210035	200001		9.31		
+%R	260011	210035	200001		9.38		
+%R	260015	210035	200001		0.9925		
+%R	260016	210035	200001		0.9925		
+%R	260019	210035	200001		-0.07		
+%R	260020	210035	200001		-0.07		
+%R	260023	210035	200001		9.50		
+%R	260024	210035	200001		0.12		
+%R	260025	210035	200001		-0.19		
+%R	260026	210035	200001		0.9800		
+%R	260027	210035	200001		9.57		
+%R	260028	210035	200001		0.19		
+%R	260017	210035	200001			Not crashable (remaining duration under 4 d)	
+%R	260018	210035	200001		0.00		
+%R	260021	210035	200001		2627.21		
+%R	260022	210035	200001			82	
+%R	260001	210036	200001			C-026	
+%R	260002	210036	200001			Installation and implementation	
+%R	260003	210036	200001			Cash cost	
+%R	260004	210036	200001			Fixed	
+%R	260005	210036	200001			Budget	
+%R	260006	210036	200001		1		
+%R	260007	210036	200001		57		
+%R	260008	210036	200001		57.00		
+%R	260012	210036	200001			Phase 2	
+%R	260013	210036	200001		3.15		
+%R	260009	210036	200001		23.75		
+%R	260010	210036	200001		30.78		
+%R	260011	210036	200001		30.03		
+%R	260015	210036	200001		1.0250		
+%R	260016	210036	200001		1.0250		
+%R	260019	210036	200001		0.75		
+%R	260020	210036	200001		1.39		
+%R	260023	210036	200001		57.00		
+%R	260024	210036	200001		26.97		
+%R	260025	210036	200001		7.03		
+%R	260026	210036	200001		1.2960		
+%R	260027	210036	200001		55.61		
+%R	260028	210036	200001		25.58		
+%R	260017	210036	200001			Crash 6->5 d (-1 d) via express delivery (+25%/day): +$1.07 = $26.65	
+%R	260018	210036	200001		1.07		
+%R	260021	210036	200001		15763.27		
+%R	260022	210036	200001			77	
+%R	260001	210037	200001			C-027	
+%R	260002	210037	200001			Installation and implementation	
+%R	260003	210037	200001			Cash cost	
+%R	260004	210037	200001			Fixed	
+%R	260005	210037	200001			Budget	
+%R	260006	210037	200001		1		
+%R	260007	210037	200001		25.33		
+%R	260008	210037	200001		25.33		
+%R	260012	210037	200001			Phase 2	
+%R	260013	210037	200001		1.40		
+%R	260009	210037	200001		10.55		
+%R	260010	210037	200001		7.09		
+%R	260011	210037	200001		6.66		
+%R	260015	210037	200001		1.0646		
+%R	260016	210037	200001		1.0646		
+%R	260019	210037	200001		0.43		
+%R	260020	210037	200001		1.54		
+%R	260023	210037	200001		25.33		
+%R	260024	210037	200001		18.67		
+%R	260025	210037	200001		-3.46		
+%R	260026	210037	200001		0.6720		
+%R	260027	210037	200001		23.79		
+%R	260028	210037	200001		17.13		
+%R	260017	210037	200001			Crash 9->7 d (-2 d) via express delivery (+25%/day): +$0.96 = $18.09	
+%R	260018	210037	200001		0.48		
+%R	260021	210037	200001		7004.98		
+%R	260022	210037	200001			74	
+%R	260001	210038	200001			C-028	
+%R	260002	210038	200001			Testing and quality assurance	
+%R	260003	210038	200001			Cash cost	
+%R	260004	210038	200001			Fixed	
+%R	260005	210038	200001			Budget	
+%R	260006	210038	200001		3		
+%R	260007	210038	200001		1.58		
+%R	260008	210038	200001		4.74		
+%R	260012	210038	200001			Phase 1	
+%R	260013	210038	200001		0.26		
+%R	260009	210038	200001		4.74		
+%R	260010	210038	200001		4.69		
+%R	260011	210038	200001		4.80		
+%R	260015	210038	200001		0.9771		
+%R	260016	210038	200001		0.9771		
+%R	260019	210038	200001		-0.11		
+%R	260020	210038	200001		-0.11		
+%R	260023	210038	200001		4.74		
+%R	260024	210038	200001		-0.06		
+%R	260025	210038	200001		-0.05		
+%R	260026	210038	200001		0.9895		
+%R	260027	210038	200001		4.85		
+%R	260028	210038	200001		0.05		
+%R	260017	210038	200001			Not crashable (remaining duration under 4 d)	
+%R	260018	210038	200001		0.00		
+%R	260021	210038	200001		436.95		
+%R	260022	210038	200001			82	
+%R	260001	210039	200001			C-029	
+%R	260002	210039	200001			Testing and quality assurance	
+%R	260003	210039	200001			Cash cost	
+%R	260004	210039	200001			Fixed	
+%R	260005	210039	200001			Budget	
+%R	260006	210039	200001		1		
+%R	260007	210039	200001		7.92		
+%R	260008	210039	200001		7.92		
+%R	260012	210039	200001			Phase 2	
+%R	260013	210039	200001		0.44		
+%R	260009	210039	200001		7.92		
+%R	260010	210039	200001		7.92		
+%R	260011	210039	200001		7.22		
+%R	260015	210039	200001		1.0970		
+%R	260016	210039	200001		1.0970		
+%R	260019	210039	200001		0.70		
+%R	260020	210039	200001		0.70		
+%R	260023	210039	200001		7.92		
+%R	260024	210039	200001		0.70		
+%R	260025	210039	200001		0.00		
+%R	260026	210039	200001		1.0000		
+%R	260027	210039	200001		7.22		
+%R	260028	210039	200001		0.00		
+%R	260017	210039	200001			Not applicable (activity complete)	
+%R	260018	210039	200001		0.00		
+%R	260021	210039	200001		2190.27		
+%R	260022	210039	200001			0	
+%R	260001	210040	200001			C-030	
+%R	260002	210040	200001			Testing and quality assurance	
+%R	260003	210040	200001			Cash cost	
+%R	260004	210040	200001			Fixed	
+%R	260005	210040	200001			Budget	
+%R	260006	210040	200001		2		
+%R	260007	210040	200001		11.08		
+%R	260008	210040	200001		22.16		
+%R	260012	210040	200001			Phase 2	
+%R	260013	210040	200001		1.23		
+%R	260009	210040	200001		20.68		
+%R	260010	210040	200001		18.61		
+%R	260011	210040	200001		19.90		
+%R	260015	210040	200001		0.9352		
+%R	260016	210040	200001		0.9352		
+%R	260019	210040	200001		-1.29		
+%R	260020	210040	200001		-1.54		
+%R	260023	210040	200001		22.16		
+%R	260024	210040	200001		2.26		
+%R	260025	210040	200001		-2.07		
+%R	260026	210040	200001		0.8999		
+%R	260027	210040	200001		23.70		
+%R	260028	210040	200001		3.80		
+%R	260017	210040	200001			Crash 8->6 d (-2 d) via express delivery (+25%/day): +$0.24 = $4.04	
+%R	260018	210040	200001		0.12		
+%R	260021	210040	200001		3064.16		
+%R	260022	210040	200001			75	
+%R	260001	210041	200001			C-031	
+%R	260002	210041	200001			Testing and quality assurance	
+%R	260003	210041	200001			Cash cost	
+%R	260004	210041	200001			Fixed	
+%R	260005	210041	200001			Budget	
+%R	260006	210041	200001		1		
+%R	260007	210041	200001		14.25		
+%R	260008	210041	200001		14.25		
+%R	260012	210041	200001			Phase 2	
+%R	260013	210041	200001		0.79		
+%R	260009	210041	200001		14.25		
+%R	260010	210041	200001		14.25		
+%R	260011	210041	200001		15.32		
+%R	260015	210041	200001		0.9302		
+%R	260016	210041	200001		0.9302		
+%R	260019	210041	200001		-1.07		
+%R	260020	210041	200001		-1.07		
+%R	260023	210041	200001		14.25		
+%R	260024	210041	200001		-1.07		
+%R	260025	210041	200001		0.00		
+%R	260026	210041	200001		1.0000		
+%R	260027	210041	200001		15.32		
+%R	260028	210041	200001		0.00		
+%R	260017	210041	200001			Not applicable (activity complete)	
+%R	260018	210041	200001		0.00		
+%R	260021	210041	200001		3940.82		
+%R	260022	210041	200001			0	
+%R	260001	210042	200001			C-032	
+%R	260002	210042	200001			Maintenance	
+%R	260003	210042	200001			Cash cost	
+%R	260004	210042	200001			Fixed	
+%R	260005	210042	200001			Budget	
+%R	260006	210042	200001		2		
+%R	260007	210042	200001		12.67		
+%R	260008	210042	200001		25.34		
+%R	260012	210042	200001			Phase 2	
+%R	260013	210042	200001		1.40		
+%R	260009	210042	200001		25.34		
+%R	260010	210042	200001		25.34		
+%R	260011	210042	200001		24.65		
+%R	260015	210042	200001		1.0280		
+%R	260016	210042	200001		1.0280		
+%R	260019	210042	200001		0.69		
+%R	260020	210042	200001		0.69		
+%R	260023	210042	200001		25.34		
+%R	260024	210042	200001		0.69		
+%R	260025	210042	200001		0.00		
+%R	260026	210042	200001		1.0000		
+%R	260027	210042	200001		24.65		
+%R	260028	210042	200001		0.00		
+%R	260017	210042	200001			Not applicable (activity complete)	
+%R	260018	210042	200001		0.00		
+%R	260021	210042	200001		3503.87		
+%R	260022	210042	200001			0	
+%R	260001	210043	200001			C-033	
+%R	260002	210043	200001			Maintenance	
+%R	260003	210043	200001			Cash cost	
+%R	260004	210043	200001			Fixed	
+%R	260005	210043	200001			Budget	
+%R	260006	210043	200001		1		
+%R	260007	210043	200001		7.92		
+%R	260008	210043	200001		7.92		
+%R	260012	210043	200001			Phase 2	
+%R	260013	210043	200001		0.44		
+%R	260009	210043	200001		7.92		
+%R	260010	210043	200001		7.92		
+%R	260011	210043	200001		7.88		
+%R	260015	210043	200001		1.0051		
+%R	260016	210043	200001		1.0051		
+%R	260019	210043	200001		0.04		
+%R	260020	210043	200001		0.04		
+%R	260023	210043	200001		7.92		
+%R	260024	210043	200001		0.04		
+%R	260025	210043	200001		0.00		
+%R	260026	210043	200001		1.0000		
+%R	260027	210043	200001		7.88		
+%R	260028	210043	200001		0.00		
+%R	260017	210043	200001			Not applicable (activity complete)	
+%R	260018	210043	200001		0.00		
+%R	260021	210043	200001		2190.27		
+%R	260022	210043	200001			0	
+%R	260001	210044	200001			C-034	
+%R	260002	210044	200001			Financing	
+%R	260003	210044	200001			Cash cost (financing)	
+%R	260004	210044	200001			Fixed	
+%R	260005	210044	200001			ROM	
+%R	260006	210044	200001		1		
+%R	260007	210044	200001		29.48		
+%R	260008	210044	200001		29.48		
+%R	260012	210044	200001			Phase 2	
+%R	260013	210044	200001		1.63		
+%R	260009	210044	200001		29.48		
+%R	260010	210044	200001		26.83		
+%R	260011	210044	200001		27.77		
+%R	260015	210044	200001		0.9662		
+%R	260016	210044	200001		0.9662		
+%R	260019	210044	200001		-0.94		
+%R	260020	210044	200001		-1.03		
+%R	260023	210044	200001		29.48		
+%R	260024	210044	200001		1.71		
+%R	260025	210044	200001		-2.65		
+%R	260026	210044	200001		0.9101		
+%R	260027	210044	200001		30.51		
+%R	260028	210044	200001		2.74		
+%R	260017	210044	200001			Not crashable (reserve / financing line)	
+%R	260018	210044	200001		0.00		
+%R	260021	210044	200001		8152.65		
+%R	260022	210044	200001			82	
+%R	260001	210045	200001			C-035	
+%R	260002	210045	200001			Contingency reserve	
+%R	260003	210045	200001			Cash cost (reserve)	
+%R	260004	210045	200001			Fixed	
+%R	260005	210045	200001			ROM	
+%R	260006	210045	200001		60.8		
+%R	260007	210045	200001		1		
+%R	260008	210045	200001		60.80		
+%R	260012	210045	200001			Phase 1	
+%R	260013	210045	200001		3.36		
+%R	260009	210045	200001		60.80		
+%R	260010	210045	200001		60.80		
+%R	260011	210045	200001		38.95		
+%R	260015	210045	200001		1.5610		
+%R	260016	210045	200001		1.5610		
+%R	260019	210045	200001		21.85		
+%R	260020	210045	200001		21.85		
+%R	260023	210045	200001		60.80		
+%R	260024	210045	200001		21.85		
+%R	260025	210045	200001		0.00		
+%R	260026	210045	200001		1.0000		
+%R	260027	210045	200001		38.95		
+%R	260028	210045	200001		0.00		
+%R	260017	210045	200001			Not applicable (activity complete)	
+%R	260018	210045	200001		0.00		
+%R	260021	210045	200001		276.55		
+%R	260022	210045	200001			0	
+%R	260001	210046	200001			C-036	
+%R	260002	210046	200001			Contingency reserve	
+%R	260003	210046	200001			Cash cost	
+%R	260004	210046	200001			Fixed	
+%R	260005	210046	200001			Budget	
+%R	260006	210046	200001		116.26		
+%R	260007	210046	200001		1		
+%R	260008	210046	200001		116.26		
+%R	260012	210046	200001			Phase 2	
+%R	260013	210046	200001		6.43		
+%R	260009	210046	200001		0.00		
+%R	260010	210046	200001		0.00		
+%R	260011	210046	200001		0.00		
+%R	260015	210046	200001		1.0000		
+%R	260016	210046	200001		1.0000		
+%R	260019	210046	200001		0.00		
+%R	260020	210046	200001		0.00		
+%R	260023	210046	200001		116.26		
+%R	260024	210046	200001		116.26		
+%R	260025	210046	200001		0.00		
+%R	260026	210046	200001		1.0000		
+%R	260027	210046	200001		116.26		
+%R	260028	210046	200001		116.26		
+%R	260017	210046	200001			Not crashable (reserve / financing line)	
+%R	260018	210046	200001		0.00		
+%R	260021	210046	200001		276.55		
+%R	260022	210046	200001			0	
+%R	260009	210061	200001		0.00		
+%R	260010	210061	200001		0.00		
+%R	260011	210061	200001		0.00		
+%R	260015	210061	200001		1.0000		
+%R	260016	210061	200001		1.0000		
+%R	260019	210061	200001		0.00		
+%R	260020	210061	200001		0.00		
+%R	260023	210061	200001		1808.00		
+%R	260024	210061	200001		1808.00		
+%R	260025	210061	200001		0.00		
+%R	260026	210061	200001		1.0000		
+%R	260027	210061	200001		1808.00		
+%R	260028	210061	200001		1808.00		
+%R	260014	210061	200001		0		
+%R	260022	210061	200001			253	
+%R	260009	210062	200001		183.68		
+%R	260010	210062	200001		169.23		
+%R	260011	210062	200001		166.90		
+%R	260015	210062	200001		1.0139		
+%R	260016	210062	200001		1.0139		
+%R	260019	210062	200001		2.33		
+%R	260020	210062	200001		24.85		
+%R	260023	210062	200001		1808.00		
+%R	260024	210062	200001		1641.10		
+%R	260025	210062	200001		-14.45		
+%R	260026	210062	200001		0.9213		
+%R	260027	210062	200001		1783.15		
+%R	260028	210062	200001		1616.25		
+%R	260014	210062	200001		10.16		
+%R	260022	210062	200001			233	
+%R	260009	210063	200001		279.09		
+%R	260010	210063	200001		265.51		
+%R	260011	210063	200001		262.89		
+%R	260015	210063	200001		1.0030		
+%R	260016	210063	200001		1.0099		
+%R	260019	210063	200001		2.62		
+%R	260020	210063	200001		17.81		
+%R	260023	210063	200001		1808.00		
+%R	260024	210063	200001		1545.11		
+%R	260025	210063	200001		-13.58		
+%R	260026	210063	200001		0.9513		
+%R	260027	210063	200001		1790.19		
+%R	260028	210063	200001		1527.30		
+%R	260014	210063	200001		15.44		
+%R	260022	210063	200001			214	
+%R	260009	210064	200001		389.57		
+%R	260010	210064	200001		376.99		
+%R	260011	210064	200001		374.04		
+%R	260015	210064	200001		1.0030		
+%R	260016	210064	200001		1.0079		
+%R	260019	210064	200001		2.95		
+%R	260020	210064	200001		14.15		
+%R	260023	210064	200001		1808.00		
+%R	260024	210064	200001		1433.96		
+%R	260025	210064	200001		-12.58		
+%R	260026	210064	200001		0.9677		
+%R	260027	210064	200001		1793.85		
+%R	260028	210064	200001		1419.81		
+%R	260014	210064	200001		21.55		
+%R	260022	210064	200001			192	
+%R	260009	210065	200001		504.79		
+%R	260010	210065	200001		493.17		
+%R	260011	210065	200001		489.99		
+%R	260015	210065	200001		1.0019		
+%R	260016	210065	200001		1.0065		
+%R	260019	210065	200001		3.18		
+%R	260020	210065	200001		11.64		
+%R	260023	210065	200001		1808.00		
+%R	260024	210065	200001		1318.01		
+%R	260025	210065	200001		-11.62		
+%R	260026	210065	200001		0.9770		
+%R	260027	210065	200001		1796.36		
+%R	260028	210065	200001		1306.37		
+%R	260014	210065	200001		27.92		
+%R	260022	210065	200001			170	
+%R	260009	210066	200001		647.05		
+%R	260010	210066	200001		644.77		
+%R	260011	210066	200001		618.82		
+%R	260015	210066	200001		1.1767		
+%R	260016	210066	200001		1.0419		
+%R	260019	210066	200001		25.95		
+%R	260020	210066	200001		72.74		
+%R	260023	210066	200001		1808.00		
+%R	260024	210066	200001		1189.18		
+%R	260025	210066	200001		-2.28		
+%R	260026	210066	200001		0.9965		
+%R	260027	210066	200001		1735.26		
+%R	260028	210066	200001		1116.44		
+%R	260014	210066	200001		35.79		
+%R	260022	210066	200001			149	
+%R	260009	210067	200001		774.91		
+%R	260010	210067	200001		752.96		
+%R	260011	210067	200001		725.66		
+%R	260015	210067	200001		1.0127		
+%R	260016	210067	200001		1.0376		
+%R	260019	210067	200001		27.30		
+%R	260020	210067	200001		65.56		
+%R	260023	210067	200001		1808.00		
+%R	260024	210067	200001		1082.34		
+%R	260025	210067	200001		-21.95		
+%R	260026	210067	200001		0.9717		
+%R	260027	210067	200001		1742.44		
+%R	260028	210067	200001		1016.78		
+%R	260014	210067	200001		42.86		
+%R	260022	210067	200001			127	
+%R	260009	210068	200001		1107.28		
+%R	260010	210068	200001		1124.80		
+%R	260011	210068	200001		1098.12		
+%R	260015	210068	200001		0.9983		
+%R	260016	210068	200001		1.0243		
+%R	260019	210068	200001		26.68		
+%R	260020	210068	200001		42.88		
+%R	260023	210068	200001		1808.00		
+%R	260024	210068	200001		709.88		
+%R	260025	210068	200001		17.52		
+%R	260026	210068	200001		1.0158		
+%R	260027	210068	200001		1765.12		
+%R	260028	210068	200001		667.00		
+%R	260014	210068	200001		61.24		
+%R	260022	210068	200001			105	
+%R	260009	210069	200001		1274.08		
+%R	260010	210069	200001		1311.64		
+%R	260011	210069	200001		1280.80		
+%R	260015	210069	200001		1.0228		
+%R	260016	210069	200001		1.0241		
+%R	260019	210069	200001		30.84		
+%R	260020	210069	200001		42.51		
+%R	260023	210069	200001		1808.00		
+%R	260024	210069	200001		527.20		
+%R	260025	210069	200001		37.56		
+%R	260026	210069	200001		1.0295		
+%R	260027	210069	200001		1765.49		
+%R	260028	210069	200001		484.69		
+%R	260014	210069	200001		70.47		
+%R	260022	210069	200001			83	
+%R	260009	210070	200001		1424.66		
+%R	260010	210070	200001		1451.62		
+%R	260011	210070	200001		1418.73		
+%R	260015	210070	200001		1.0149		
+%R	260016	210070	200001		1.0232		
+%R	260019	210070	200001		32.89		
+%R	260020	210070	200001		40.97		
+%R	260023	210070	200001		1808.00		
+%R	260024	210070	200001		389.27		
+%R	260025	210070	200001		26.96		
+%R	260026	210070	200001		1.0189		
+%R	260027	210070	200001		1767.03		
+%R	260028	210070	200001		348.30		
+%R	260014	210070	200001		78.80		
+%R	260022	210070	200001			61	
+%R	260009	210071	200001		1521.28		
+%R	260010	210071	200001		1541.45		
+%R	260011	210071	200001		1507.24		
+%R	260015	210071	200001		1.0149		
+%R	260016	210071	200001		1.0227		
+%R	260019	210071	200001		34.21		
+%R	260020	210071	200001		40.12		
+%R	260023	210071	200001		1808.00		
+%R	260024	210071	200001		300.76		
+%R	260025	210071	200001		20.17		
+%R	260026	210071	200001		1.0133		
+%R	260027	210071	200001		1767.88		
+%R	260028	210071	200001		260.64		
+%R	260014	210071	200001		84.14		
+%R	260022	210071	200001			40	
+%R	260009	210072	200001		1623.94		
+%R	260010	210072	200001		1636.89		
+%R	260011	210072	200001		1601.28		
+%R	260015	210072	200001		1.0149		
+%R	260016	210072	200001		1.0222		
+%R	260019	210072	200001		35.61		
+%R	260020	210072	200001		39.33		
+%R	260023	210072	200001		1808.00		
+%R	260024	210072	200001		206.72		
+%R	260025	210072	200001		12.95		
+%R	260026	210072	200001		1.0080		
+%R	260027	210072	200001		1768.67		
+%R	260028	210072	200001		167.39		
+%R	260014	210072	200001		89.82		
+%R	260022	210072	200001			18	
+%R	260009	210073	200001		1808.00		
+%R	260010	210073	200001		1808.00		
+%R	260011	210073	200001		1769.89		
+%R	260015	210073	200001		1.0149		
+%R	260016	210073	200001		1.0215		
+%R	260019	210073	200001		38.11		
+%R	260020	210073	200001		38.11		
+%R	260023	210073	200001		1808.00		
+%R	260024	210073	200001		38.11		
+%R	260025	210073	200001		0.00		
+%R	260026	210073	200001		1.0000		
+%R	260027	210073	200001		1769.89		
+%R	260028	210073	200001		0.00		
+%R	260014	210073	200001		100.00		
+%R	260022	210073	200001			0	
+%E

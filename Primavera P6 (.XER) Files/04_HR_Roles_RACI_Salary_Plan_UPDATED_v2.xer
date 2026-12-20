@@ -1,0 +1,690 @@
+ERMHDR	19.12	2026-11-17	Project	admin	admin	PMDB	Project Management	USD
+%T	CURRTYPE
+%F	curr_id	decimal_digit_cnt	curr_symbol	decimal_symbol	digit_group_symbol	pos_curr_fmt_type	neg_curr_fmt_type	curr_type	curr_short_name	group_digit_cnt	base_exch_rate
+%R	1	2	$	.	,	#1.1	(#1.1)	US Dollar	USD	3	1
+%T	MEMOTYPE
+%F	memo_type_id	seq_num	memo_type
+%R	1	1	Notes
+%T	UDFTYPE
+%F	udf_type_id	table_name	udf_type_name	udf_type_label	logical_data_type	super_flag	indicator_expression	summary_method	export_flag
+%R	460001	TASK	RACI - Responsible	RACI - Responsible	FT_TEXT	N			Y
+%R	460002	TASK	RACI - Accountable (one)	RACI - Accountable (one)	FT_TEXT	N			Y
+%R	460003	TASK	RACI - Consulted	RACI - Consulted	FT_TEXT	N			Y
+%R	460004	TASK	RACI - Informed	RACI - Informed	FT_TEXT	N			Y
+%R	460005	TASK	Basis	Basis	FT_TEXT	N			Y
+%R	460101	RSRC	Employee Grade	Employee Grade	FT_TEXT	N			Y
+%R	460102	RSRC	Employment Type	Employment Type	FT_TEXT	N			Y
+%R	460103	RSRC	Monthly Salary (Rs)	Monthly Salary (Rs)	FT_MONEY	N			Y
+%R	460104	RSRC	Annual Bonus (months)	Annual Bonus (months)	FT_FLOAT	N			Y
+%R	460105	RSRC	Employer On-cost %	Employer On-cost %	FT_FLOAT	N			Y
+%R	460106	RSRC	Annual CTC (Rs)	Annual CTC (Rs)	FT_MONEY	N			Y
+%R	460107	RSRC	Loaded Hourly Rate (Rs)	Loaded Hourly Rate (Rs)	FT_MONEY	N			Y
+%R	460108	RSRC	Hiring Status	Hiring Status	FT_TEXT	N			Y
+%R	460109	RSRC	Joining Date	Joining Date	FT_START_DATE	N			Y
+%R	460110	RSRC	Reports To	Reports To	FT_TEXT	N			Y
+%R	460111	RSRC	Work Location	Work Location	FT_TEXT	N			Y
+%R	460112	RSRC	Experience (years)	Experience (years)	FT_FLOAT	N			Y
+%R	460113	RSRC	Leave Days / Year	Leave Days / Year	FT_FLOAT	N			Y
+%R	460114	RSRC	Performance Rating (1-5)	Performance Rating (1-5)	FT_FLOAT	N			Y
+%R	460115	RSRC	Attrition Risk	Attrition Risk	FT_TEXT	N			Y
+%R	460116	RSRC	Training Hours / Year	Training Hours / Year	FT_FLOAT	N			Y
+%R	460201	TASK	HR Headcount	HR Headcount	FT_FLOAT	N			Y
+%R	460202	TASK	FTE Required	FTE Required	FT_FLOAT	N			Y
+%R	460203	TASK	Lead Role	Lead Role	FT_TEXT	N			Y
+%R	460204	TASK	Total Labour Hours	Total Labour Hours	FT_FLOAT	N			Y
+%R	460205	TASK	Base Salary Cost (Rs)	Base Salary Cost (Rs)	FT_MONEY	N			Y
+%R	460206	TASK	Bonus Provision (Rs)	Bonus Provision (Rs)	FT_MONEY	N			Y
+%R	460207	TASK	Employer On-cost (Rs)	Employer On-cost (Rs)	FT_MONEY	N			Y
+%R	460208	TASK	Total HR Cost (Rs)	Total HR Cost (Rs)	FT_MONEY	N			Y
+%R	460209	TASK	Avg Loaded Rate (Rs/h)	Avg Loaded Rate (Rs/h)	FT_MONEY	N			Y
+%R	460210	TASK	Staffing Type	Staffing Type	FT_TEXT	N			Y
+%R	460211	TASK	Recruitment Status	Recruitment Status	FT_TEXT	N			Y
+%R	460212	TASK	Hiring Lead Time (days)	Hiring Lead Time (days)	FT_FLOAT	N			Y
+%R	460213	TASK	Training Required	Training Required	FT_TEXT	N			Y
+%T	CALENDAR
+%F	clndr_id	default_flag	clndr_name	proj_id	base_clndr_id	last_chng_date	clndr_type	day_hr_cnt	week_hr_cnt	month_hr_cnt	year_hr_cnt	rsrc_private	clndr_data
+%R	400001	Y	FYP Mon-Fri 8h (FYP-HR-RACI)	400001		2026-11-17	CA_Project	8	40	172	2064	N	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||3()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||4()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||5()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||6()((0||0(s|08:00|f|12:00)())(0||1(s|13:00|f|17:00)())))(0||7()())))(0||Exceptions()((0||0(d|46381)())(0||1(d|46423)())(0||2(d|46469)())))))
+%T	RSRC
+%F	rsrc_id	clndr_id	rsrc_seq_num	rsrc_name	rsrc_short_name	rsrc_title_name	def_qty_per_hr	cost_qty_type	ot_factor	active_flag	auto_compute_act_flag	def_cost_qty_link_flag	ot_flag	curr_id	unit_id	rsrc_type	load_tasks_flag	level_flag	rsrc_notes
+%R	402001	400001	10	Project Manager (PMP)	PM	Project Management	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 450,000; annual bonus 2.0 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION.
+%R	402002	400001	20	Project / Systems Engineer	P/	Engineering	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 280,000; annual bonus 1.5 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION.
+%R	402003	400001	30	Mechanical / Design Engineer	M/	Engineering	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 220,000; annual bonus 1.5 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION.
+%R	402004	400001	40	Embedded / Firmware Engineer	E/	Engineering	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 260,000; annual bonus 1.5 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION.
+%R	402005	400001	50	Computer-Vision / Photogrammetry Engineer	C/	Software	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 380,000; annual bonus 2.0 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION.
+%R	402006	400001	60	Software Engineer (Python / automation)	SE	Software	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 300,000; annual bonus 2.0 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION.
+%R	402007	400001	70	Quality Assurance Engineer	QA	Quality	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 170,000; annual bonus 1.0 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION.
+%R	402008	400001	80	Procurement Officer	PO	Supply Chain	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 140,000; annual bonus 1.0 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION.
+%R	402009	400001	90	Finance Manager	FM	Finance	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 420,000; annual bonus 2.5 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION.
+%R	402010	400001	100	Industrial Designer	ID	Design	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 200,000; annual bonus 1.0 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION.
+%R	402011	400001	110	Technical Writer	TW	Documentation	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 110,000; annual bonus 1.0 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION.
+%R	402012	400001	120	Lab / Workshop Technician	L/	Operations	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 75,000; annual bonus 1.0 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION.
+%R	402013	400001	130	Risk and Compliance Officer	RA	Project Management	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 250,000; annual bonus 1.5 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION.
+%R	402014	400001	140	Project Sponsor / Steering Chair	SP	Governance	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 550,000; annual bonus 3.0 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION. Added for project requirement.
+%R	402015	400001	150	Electrical / Power-Electronics Engineer	EE	Engineering	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 250,000; annual bonus 1.5 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION. Added for project requirement.
+%R	402016	400001	160	3D Printing / Additive Manufacturing Technician	3D	Operations	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 120,000; annual bonus 1.0 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION. Added for project requirement.
+%R	402017	400001	170	Metrology & Calibration Technician	MC	Quality	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 140,000; annual bonus 1.0 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION. Added for project requirement.
+%R	402018	400001	180	HR & Admin Officer	HR	Human Resources	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 130,000; annual bonus 1.0 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION. Added for project requirement.
+%R	402019	400001	190	Business Development / Marketing Officer	BD	Commercial	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 230,000; annual bonus 2.0 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION. Added for project requirement.
+%R	402020	400001	200	Legal & IP Counsel (contract)	LG	Legal	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 350,000; annual bonus 0.0 months; employer on-cost 5%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION. Added for project requirement.
+%R	402021	400001	210	EHS / Safety Officer	HS	Safety & Compliance	1	QT_Hour	0	Y	Y	Y	N	1		RT_Labor	N	Y	Monthly salary Rs 160,000; annual bonus 1.0 months; employer on-cost 12%; loaded rate = (salary x (1+on-cost) + salary x bonus/12) / 176 h. ASSUMPTION. Added for project requirement.
+%T	RSRCRATE
+%F	rsrc_rate_id	rsrc_id	max_qty_per_hr	cost_per_qty	start_date	shift_period_id	cost_per_qty2	cost_per_qty3	cost_per_qty4	cost_per_qty5
+%R	403001	402001	1	3289.77	2026-01-01 00:00		0	0	0	0
+%R	403002	402002	1	1980.68	2026-01-01 00:00		0	0	0	0
+%R	403003	402003	1	1556.25	2026-01-01 00:00		0	0	0	0
+%R	403004	402004	1	1839.2	2026-01-01 00:00		0	0	0	0
+%R	403005	402005	1	2778.03	2026-01-01 00:00		0	0	0	0
+%R	403006	402006	1	2193.18	2026-01-01 00:00		0	0	0	0
+%R	403007	402007	1	1162.31	2026-01-01 00:00		0	0	0	0
+%R	403008	402008	1	957.2	2026-01-01 00:00		0	0	0	0
+%R	403009	402009	1	3169.89	2026-01-01 00:00		0	0	0	0
+%R	403010	402010	1	1367.42	2026-01-01 00:00		0	0	0	0
+%R	403011	402011	1	752.08	2026-01-01 00:00		0	0	0	0
+%R	403012	402012	1	512.78	2026-01-01 00:00		0	0	0	0
+%R	403013	402013	1	1768.47	2026-01-01 00:00		0	0	0	0
+%R	403014	402014	1	4281.25	2026-01-01 00:00		0	0	0	0
+%R	403015	402015	1	1768.47	2026-01-01 00:00		0	0	0	0
+%R	403016	402016	1	820.45	2026-01-01 00:00		0	0	0	0
+%R	403017	402017	1	957.2	2026-01-01 00:00		0	0	0	0
+%R	403018	402018	1	888.83	2026-01-01 00:00		0	0	0	0
+%R	403019	402019	1	1681.44	2026-01-01 00:00		0	0	0	0
+%R	403020	402020	1	2088.07	2026-01-01 00:00		0	0	0	0
+%R	403021	402021	1	1093.94	2026-01-01 00:00		0	0	0	0
+%T	PROJECT
+%F	proj_id	fy_start_month_num	rsrc_self_add_flag	allow_complete_flag	rsrc_multi_assign_flag	checkout_flag	project_flag	step_complete_flag	cost_qty_recalc_flag	batch_sum_flag	name_sep_char	def_complete_pct_type	proj_short_name	clndr_id	task_code_base	task_code_step	priority_num	wbs_max_sum_level	strgy_priority_num	critical_drtn_hr_cnt	def_cost_per_qty	last_recalc_date	plan_start_date	scd_end_date	add_date	def_duration_type	task_code_prefix	def_qty_type	add_act_remain_flag	act_this_per_link_flag	def_task_type	act_pct_link_flag	critical_path_type	def_rollup_dates_flag	use_project_baseline_flag	rem_target_link_flag	reset_planned_flag	allow_neg_act_flag	sum_assign_level	export_flag	guid	orig_proj_id	source_proj_id	base_type_id	sum_base_proj_id	loaded_scope_level	baselines_to_export
+%R	400001	1	Y	Y	Y	N	Y	N	N	Y	.	CP_Drtn	FYP-HR-RACI	400001	1000	10	500	0	500	0	0	2026-12-15 08:00	2026-12-15 08:00	2027-05-21 17:00	2026-11-05 08:00	DT_FixedDrtn	A	QT_Hour	N	Y	TT_Task	Y	CT_TotFloat	N	N	Y	N	N	SL_Taskrsrc	Y	iq8s9HMpmPSJ8srDhl1EXg					7	
+%T	PROJWBS
+%F	wbs_id	proj_id	seq_num	est_wt	proj_node_flag	sum_data_flag	status_code	wbs_short_name	wbs_name	parent_wbs_id	ev_user_pct	ev_etc_user_value	orig_cost	indep_remain_total_cost	indep_remain_work_qty	ev_compute_type	ev_etc_compute_type
+%R	401000	400001	10	1	Y	Y	WS_Open	FYP-HR-RACI	Human Resource Plan - industry roles, salaries, bonus and RACI (scenario)		6	0.88	0	0	0	EC_Cmp_pct	EE_Rem_Hr_Qty
+%T	ACTVTYPE
+%F	actv_code_type_id	actv_short_len	seq_num	actv_code_type	proj_id	wbs_id	actv_code_type_scope
+%R	470001	30	10	Staffing Type	400001		AS_Project
+%R	470002	30	20	Recruitment Status	400001		AS_Project
+%R	470003	30	30	HR Cost Band	400001		AS_Project
+%T	ACTVCODE
+%F	actv_code_id	parent_actv_code_id	actv_code_type_id	actv_code_name	short_name	seq_num	color	total_assignments
+%R	471001		470003	Low (< Rs 0.5M)	Low (< Rs 0.5M)	10	00B050	0
+%R	471002		470003	Medium (0.5-1M)	Medium (0.5-1M)	20	FFC000	0
+%R	471003		470003	High (> Rs 1M)	High (> Rs 1M)	30	C00000	0
+%R	471004		470001	Full-time	Full-time	40		0
+%R	471005		470002	Partially staffed	Partially staffed	50		0
+%R	471006		470002	Fully staffed	Fully staffed	60		0
+%R	471007		470001	Mixed (Full-time + Contract)	Mixed (Full-time + Contract)	70		0
+%T	TASK
+%F	task_id	proj_id	wbs_id	clndr_id	phys_complete_pct	rev_fdbk_flag	est_wt	lock_plan_flag	auto_compute_act_flag	complete_pct_type	task_type	duration_type	status_code	task_code	task_name	remain_drtn_hr_cnt	target_drtn_hr_cnt	target_work_qty	remain_work_qty	act_work_qty	cstr_date	cstr_type	act_start_date	act_end_date	early_start_date	early_end_date	restart_date	reend_date	target_start_date	target_end_date	priority_type
+%R	410001	400001	401000	400001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0001	Phase A - Reconstruction refinement and mesh validation (staffing scenario)	208	208	0	0	0					2027-01-19 08:00	2027-02-24 17:00	2027-01-19 08:00	2027-02-24 17:00	2027-01-19 08:00	2027-02-24 17:00	PT_Normal
+%R	410002	400001	401000	400001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0002	Phase B - Slicing and print dispatch (staffing scenario)	208	208	0	0	0					2027-02-22 08:00	2027-03-30 17:00	2027-02-22 08:00	2027-03-30 17:00	2027-02-22 08:00	2027-03-30 17:00	PT_Normal
+%R	410003	400001	401000	400001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0003	Phase C - Integration, testing, accuracy (staffing scenario)	192	192	0	0	0					2027-03-22 08:00	2027-04-23 17:00	2027-03-22 08:00	2027-04-23 17:00	2027-03-22 08:00	2027-04-23 17:00	PT_Normal
+%R	410004	400001	401000	400001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0004	Phase D - Commercialization hardening (staffing scenario)	464	464	0	0	0					2027-02-09 08:00	2027-04-30 17:00	2027-02-09 08:00	2027-04-30 17:00	2027-02-09 08:00	2027-04-30 17:00	PT_Normal
+%R	410005	400001	401000	400001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0005	Quality management (staffing scenario)	576	576	0	0	0					2027-01-19 08:00	2027-04-30 17:00	2027-01-19 08:00	2027-04-30 17:00	2027-01-19 08:00	2027-04-30 17:00	PT_Normal
+%R	410006	400001	401000	400001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0006	Project management, risk, communications, HR (staffing scenario)	888	888	0	0	0					2026-12-15 08:00	2027-05-21 17:00	2026-12-15 08:00	2027-05-21 17:00	2026-12-15 08:00	2027-05-21 17:00	PT_Normal
+%R	410007	400001	401000	400001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0007	Procurement and financing (staffing scenario)	744	744	0	0	0					2026-12-15 08:00	2027-04-27 17:00	2026-12-15 08:00	2027-04-27 17:00	2026-12-15 08:00	2027-04-27 17:00	PT_Normal
+%R	410008	400001	401000	400001	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDrtn	TK_NotStart	A0008	Closing and documentation (staffing scenario)	208	208	0	0	0					2027-04-16 08:00	2027-05-21 17:00	2027-04-16 08:00	2027-05-21 17:00	2027-04-16 08:00	2027-05-21 17:00	PT_Normal
+%T	TASKRSRC
+%F	taskrsrc_id	task_id	proj_id	cost_qty_link_flag	rsrc_id	remain_qty	target_qty	remain_qty_per_hr	target_qty_per_hr	act_ot_qty	act_reg_qty	target_lag_drtn_hr_cnt	relag_drtn_hr_cnt	ot_factor	cost_per_qty	target_cost	act_reg_cost	act_ot_cost	remain_cost	act_start_date	target_start_date	target_end_date	rollup_dates_flag
+%R	420001	410001	400001	Y	402005	208	208	1	1	0	0	0	0	0	2778.03	577830.24	0	0	577830.24		2027-01-19 08:00	2027-02-24 17:00	Y
+%R	420002	410001	400001	Y	402006	104	104	0.5	0.5	0	0	0	0	0	2193.18	228090.72	0	0	228090.72		2027-01-19 08:00	2027-02-24 17:00	Y
+%R	420003	410001	400001	Y	402007	41.6	41.6	0.2	0.2	0	0	0	0	0	1162.31	48352.1	0	0	48352.1		2027-01-19 08:00	2027-02-24 17:00	Y
+%R	420004	410002	400001	Y	402006	166.4	166.4	0.8	0.8	0	0	0	0	0	2193.18	364945.15	0	0	364945.15		2027-02-22 08:00	2027-03-30 17:00	Y
+%R	420005	410002	400001	Y	402004	62.4	62.4	0.3	0.3	0	0	0	0	0	1839.2	114766.08	0	0	114766.08		2027-02-22 08:00	2027-03-30 17:00	Y
+%R	420006	410002	400001	Y	402002	62.4	62.4	0.3	0.3	0	0	0	0	0	1980.68	123594.43	0	0	123594.43		2027-02-22 08:00	2027-03-30 17:00	Y
+%R	420007	410003	400001	Y	402002	115.2	115.2	0.6	0.6	0	0	0	0	0	1980.68	228174.34	0	0	228174.34		2027-03-22 08:00	2027-04-23 17:00	Y
+%R	420008	410003	400001	Y	402007	115.2	115.2	0.6	0.6	0	0	0	0	0	1162.31	133898.11	0	0	133898.11		2027-03-22 08:00	2027-04-23 17:00	Y
+%R	420009	410003	400001	Y	402005	96	96	0.5	0.5	0	0	0	0	0	2778.03	266690.88	0	0	266690.88		2027-03-22 08:00	2027-04-23 17:00	Y
+%R	420010	410003	400001	Y	402006	96	96	0.5	0.5	0	0	0	0	0	2193.18	210545.28	0	0	210545.28		2027-03-22 08:00	2027-04-23 17:00	Y
+%R	420011	410003	400001	Y	402004	57.6	57.6	0.3	0.3	0	0	0	0	0	1839.2	105937.92	0	0	105937.92		2027-03-22 08:00	2027-04-23 17:00	Y
+%R	420012	410004	400001	Y	402003	371.2	371.2	0.8	0.8	0	0	0	0	0	1556.25	577680	0	0	577680		2027-02-09 08:00	2027-04-30 17:00	Y
+%R	420013	410004	400001	Y	402010	232	232	0.5	0.5	0	0	0	0	0	1367.42	317241.44	0	0	317241.44		2027-02-09 08:00	2027-04-30 17:00	Y
+%R	420014	410004	400001	Y	402004	232	232	0.5	0.5	0	0	0	0	0	1839.2	426694.4	0	0	426694.4		2027-02-09 08:00	2027-04-30 17:00	Y
+%R	420015	410004	400001	Y	402012	232	232	0.5	0.5	0	0	0	0	0	512.78	118964.96	0	0	118964.96		2027-02-09 08:00	2027-04-30 17:00	Y
+%R	420016	410004	400001	Y	402002	139.2	139.2	0.3	0.3	0	0	0	0	0	1980.68	275710.66	0	0	275710.66		2027-02-09 08:00	2027-04-30 17:00	Y
+%R	420017	410005	400001	Y	402007	230.4	230.4	0.4	0.4	0	0	0	0	0	1162.31	267796.22	0	0	267796.22		2027-01-19 08:00	2027-04-30 17:00	Y
+%R	420018	410006	400001	Y	402001	355.2	355.2	0.4	0.4	0	0	0	0	0	3289.77	1168526.3	0	0	1168526.3		2026-12-15 08:00	2027-05-21 17:00	Y
+%R	420019	410006	400001	Y	402013	88.8	88.8	0.1	0.1	0	0	0	0	0	1768.47	157040.14	0	0	157040.14		2026-12-15 08:00	2027-05-21 17:00	Y
+%R	420020	410006	400001	Y	402009	88.8	88.8	0.1	0.1	0	0	0	0	0	3169.89	281486.23	0	0	281486.23		2026-12-15 08:00	2027-05-21 17:00	Y
+%R	420021	410007	400001	Y	402008	372	372	0.5	0.5	0	0	0	0	0	957.2	356078.4	0	0	356078.4		2026-12-15 08:00	2027-04-27 17:00	Y
+%R	420022	410007	400001	Y	402009	148.8	148.8	0.2	0.2	0	0	0	0	0	3169.89	471679.63	0	0	471679.63		2026-12-15 08:00	2027-04-27 17:00	Y
+%R	420023	410008	400001	Y	402011	104	104	0.5	0.5	0	0	0	0	0	752.08	78216.32	0	0	78216.32		2027-04-16 08:00	2027-05-21 17:00	Y
+%R	420024	410008	400001	Y	402001	62.4	62.4	0.3	0.3	0	0	0	0	0	3289.77	205281.65	0	0	205281.65		2027-04-16 08:00	2027-05-21 17:00	Y
+%R	420025	410008	400001	Y	402002	41.6	41.6	0.2	0.2	0	0	0	0	0	1980.68	82396.29	0	0	82396.29		2027-04-16 08:00	2027-05-21 17:00	Y
+%R	420026	410001	400001	Y	402017	31.2	31.2	0.15	0.15	0	0	0	0	0	957.2	29864.64	0	0	29864.64		2027-01-19 08:00	2027-02-24 17:00	Y
+%R	420027	410002	400001	Y	402016	145.6	145.6	0.7	0.7	0	0	0	0	0	820.45	119457.52	0	0	119457.52		2027-02-22 08:00	2027-03-30 17:00	Y
+%R	420028	410002	400001	Y	402015	20.8	20.8	0.1	0.1	0	0	0	0	0	1768.47	36784.18	0	0	36784.18		2027-02-22 08:00	2027-03-30 17:00	Y
+%R	420029	410003	400001	Y	402015	76.8	76.8	0.4	0.4	0	0	0	0	0	1768.47	135818.5	0	0	135818.5		2027-03-22 08:00	2027-04-23 17:00	Y
+%R	420030	410003	400001	Y	402017	96.0	96.0	0.5	0.5	0	0	0	0	0	957.2	91891.2	0	0	91891.2		2027-03-22 08:00	2027-04-23 17:00	Y
+%R	420031	410003	400001	Y	402021	28.8	28.8	0.15	0.15	0	0	0	0	0	1093.94	31505.47	0	0	31505.47		2027-03-22 08:00	2027-04-23 17:00	Y
+%R	420032	410004	400001	Y	402019	185.6	185.6	0.4	0.4	0	0	0	0	0	1681.44	312075.26	0	0	312075.26		2027-02-09 08:00	2027-04-30 17:00	Y
+%R	420033	410004	400001	Y	402020	46.4	46.4	0.1	0.1	0	0	0	0	0	2088.07	96886.45	0	0	96886.45		2027-02-09 08:00	2027-04-30 17:00	Y
+%R	420034	410004	400001	Y	402016	92.8	92.8	0.2	0.2	0	0	0	0	0	820.45	76137.76	0	0	76137.76		2027-02-09 08:00	2027-04-30 17:00	Y
+%R	420035	410004	400001	Y	402015	92.8	92.8	0.2	0.2	0	0	0	0	0	1768.47	164114.02	0	0	164114.02		2027-02-09 08:00	2027-04-30 17:00	Y
+%R	420036	410005	400001	Y	402017	172.8	172.8	0.3	0.3	0	0	0	0	0	957.2	165404.16	0	0	165404.16		2027-01-19 08:00	2027-04-30 17:00	Y
+%R	420037	410005	400001	Y	402021	57.6	57.6	0.1	0.1	0	0	0	0	0	1093.94	63010.94	0	0	63010.94		2027-01-19 08:00	2027-04-30 17:00	Y
+%R	420038	410006	400001	Y	402014	88.8	88.8	0.1	0.1	0	0	0	0	0	4281.25	380175.0	0	0	380175.0		2026-12-15 08:00	2027-05-21 17:00	Y
+%R	420039	410006	400001	Y	402018	355.2	355.2	0.4	0.4	0	0	0	0	0	888.83	315712.42	0	0	315712.42		2026-12-15 08:00	2027-05-21 17:00	Y
+%R	420040	410006	400001	Y	402021	88.8	88.8	0.1	0.1	0	0	0	0	0	1093.94	97141.87	0	0	97141.87		2026-12-15 08:00	2027-05-21 17:00	Y
+%R	420041	410007	400001	Y	402020	37.2	37.2	0.05	0.05	0	0	0	0	0	2088.07	77676.2	0	0	77676.2		2026-12-15 08:00	2027-04-27 17:00	Y
+%R	420042	410007	400001	Y	402019	74.4	74.4	0.1	0.1	0	0	0	0	0	1681.44	125099.14	0	0	125099.14		2026-12-15 08:00	2027-04-27 17:00	Y
+%R	420043	410008	400001	Y	402014	10.4	10.4	0.05	0.05	0	0	0	0	0	4281.25	44525.0	0	0	44525.0		2027-04-16 08:00	2027-05-21 17:00	Y
+%R	420044	410008	400001	Y	402018	20.8	20.8	0.1	0.1	0	0	0	0	0	888.83	18487.66	0	0	18487.66		2027-04-16 08:00	2027-05-21 17:00	Y
+%T	TASKACTV
+%F	task_id	actv_code_type_id	actv_code_id	proj_id
+%R	410001	470001	471004	400001
+%R	410001	470002	471005	400001
+%R	410001	470003	471002	400001
+%R	410002	470001	471004	400001
+%R	410002	470002	471005	400001
+%R	410002	470003	471002	400001
+%R	410003	470001	471004	400001
+%R	410003	470002	471005	400001
+%R	410003	470003	471003	400001
+%R	410004	470001	471007	400001
+%R	410004	470002	471005	400001
+%R	410004	470003	471003	400001
+%R	410005	470001	471004	400001
+%R	410005	470002	471005	400001
+%R	410005	470003	471001	400001
+%R	410006	470001	471004	400001
+%R	410006	470002	471006	400001
+%R	410006	470003	471003	400001
+%R	410007	470001	471007	400001
+%R	410007	470002	471005	400001
+%R	410007	470003	471003	400001
+%R	410008	470001	471007	400001
+%R	410008	470002	471006	400001
+%R	410008	470003	471001	400001
+%T	TASKMEMO
+%F	memo_id	proj_id	task_id	memo_type_id	task_memo
+%R	440001	400001	410001	1	<HTML><BODY>Industry-role cost view of the same work; student labour in master plan is notional book cost Rs 300/h.</BODY></HTML>
+%R	440002	400001	410002	1	<HTML><BODY>Industry-role cost view of the same work; student labour in master plan is notional book cost Rs 300/h.</BODY></HTML>
+%R	440003	400001	410003	1	<HTML><BODY>Industry-role cost view of the same work; student labour in master plan is notional book cost Rs 300/h.</BODY></HTML>
+%R	440004	400001	410004	1	<HTML><BODY>Industry-role cost view of the same work; student labour in master plan is notional book cost Rs 300/h.</BODY></HTML>
+%R	440005	400001	410005	1	<HTML><BODY>Industry-role cost view of the same work; student labour in master plan is notional book cost Rs 300/h.</BODY></HTML>
+%R	440006	400001	410006	1	<HTML><BODY>Industry-role cost view of the same work; student labour in master plan is notional book cost Rs 300/h.</BODY></HTML>
+%R	440007	400001	410007	1	<HTML><BODY>Industry-role cost view of the same work; student labour in master plan is notional book cost Rs 300/h.</BODY></HTML>
+%R	440008	400001	410008	1	<HTML><BODY>Industry-role cost view of the same work; student labour in master plan is notional book cost Rs 300/h.</BODY></HTML>
+%T	WBSMEMO
+%F	wbs_memo_id	proj_id	wbs_id	memo_type_id	wbs_memo
+%R	450001	400001	401000	1	<HTML><BODY>Lecture 13-14: HR plan, RACI, staffing management, resource levelling. Salaries and bonus are ILLUSTRATIVE assumptions (PKR); verify with a salary survey.</BODY></HTML>
+%T	UDFVALUE
+%F	udf_type_id	fk_id	proj_id	udf_date	udf_number	udf_text	udf_code_id
+%R	460001	410001	400001			CV Eng	
+%R	460002	410001	400001			Project Eng	
+%R	460003	410001	400001			QA	
+%R	460004	410001	400001			PM	
+%R	460005	410001	400001			Industry-staffed equivalent of master WBS 12	
+%R	460001	410002	400001			SW Eng	
+%R	460002	410002	400001			Project Eng	
+%R	460003	410002	400001			Embedded	
+%R	460004	410002	400001			PM	
+%R	460005	410002	400001			Industry-staffed equivalent of master WBS 13	
+%R	460001	410003	400001			Project Eng, QA	
+%R	460002	410003	400001			PM	
+%R	460003	410003	400001			CV Eng	
+%R	460004	410003	400001			Sponsor	
+%R	460005	410003	400001			Industry-staffed equivalent of master WBS 14	
+%R	460001	410004	400001			Design Eng	
+%R	460002	410004	400001			PM	
+%R	460003	410004	400001			Industrial Designer	
+%R	460004	410004	400001			Sponsor	
+%R	460005	410004	400001			Industry-staffed equivalent of master WBS 15	
+%R	460001	410005	400001			QA	
+%R	460002	410005	400001			PM	
+%R	460003	410005	400001			Project Eng	
+%R	460004	410005	400001			Sponsor	
+%R	460005	410005	400001			Industry-staffed equivalent of master WBS 16	
+%R	460001	410006	400001			PM	
+%R	460002	410006	400001			Sponsor	
+%R	460003	410006	400001			Finance	
+%R	460004	410006	400001			Team	
+%R	460005	410006	400001			Industry-staffed equivalent of master WBS 21	
+%R	460001	410007	400001			Procurement	
+%R	460002	410007	400001			Finance Mgr	
+%R	460003	410007	400001			PM	
+%R	460004	410007	400001			Sponsor	
+%R	460005	410007	400001			Industry-staffed equivalent of master WBS 20	
+%R	460001	410008	400001			Tech Writer	
+%R	460002	410008	400001			PM	
+%R	460003	410008	400001			Project Eng	
+%R	460004	410008	400001			Sponsor	
+%R	460005	410008	400001			Industry-staffed equivalent of master WBS 22	
+%R	460101	402001				G1 - Executive	
+%R	460102	402001				Full-time	
+%R	460103	402001			450000		
+%R	460104	402001			2.0		
+%R	460105	402001			12.0		
+%R	460106	402001			6948000.0		
+%R	460107	402001			3289.77		
+%R	460108	402001				Hired	
+%R	460109	402001		2024-04-28 00:00			
+%R	460110	402001				Sponsor	
+%R	460111	402001				Hybrid	
+%R	460112	402001			12.0		
+%R	460113	402001			18		
+%R	460114	402001			5		
+%R	460115	402001				High	
+%R	460116	402001			24		
+%R	460101	402002				G2 - Senior	
+%R	460102	402002				Full-time	
+%R	460103	402002			280000		
+%R	460104	402002			1.5		
+%R	460105	402002			12.0		
+%R	460106	402002			4183200.0		
+%R	460107	402002			1980.68		
+%R	460108	402002				Hired	
+%R	460109	402002		2023-07-04 00:00			
+%R	460110	402002				Project Manager (PMP)	
+%R	460111	402002				Faisalabad (On-site)	
+%R	460112	402002			3.7		
+%R	460113	402002			22		
+%R	460114	402002			3		
+%R	460115	402002				Low	
+%R	460116	402002			48		
+%R	460101	402003				G3 - Mid-level	
+%R	460102	402003				Full-time	
+%R	460103	402003			220000		
+%R	460104	402003			1.5		
+%R	460105	402003			12.0		
+%R	460106	402003			3286800.0		
+%R	460107	402003			1556.25		
+%R	460108	402003				Hired	
+%R	460109	402003		2026-01-04 00:00			
+%R	460110	402003				Project Manager (PMP)	
+%R	460111	402003				Hybrid	
+%R	460112	402003			3.5		
+%R	460113	402003			20		
+%R	460114	402003			3		
+%R	460115	402003				Medium	
+%R	460116	402003			24		
+%R	460101	402004				G2 - Senior	
+%R	460102	402004				Full-time	
+%R	460103	402004			260000		
+%R	460104	402004			1.5		
+%R	460105	402004			12.0		
+%R	460106	402004			3884400.0		
+%R	460107	402004			1839.2		
+%R	460108	402004				Hired	
+%R	460109	402004		2023-02-22 00:00			
+%R	460110	402004				Project Manager (PMP)	
+%R	460111	402004				Hybrid	
+%R	460112	402004			5.7		
+%R	460113	402004			20		
+%R	460114	402004			4		
+%R	460115	402004				Medium	
+%R	460116	402004			32		
+%R	460101	402005				G2 - Senior	
+%R	460102	402005				Full-time	
+%R	460103	402005			380000		
+%R	460104	402005			2.0		
+%R	460105	402005			12.0		
+%R	460106	402005			5867200.0		
+%R	460107	402005			2778.03		
+%R	460108	402005				Offer Accepted	
+%R	460109	402005		2027-01-11 00:00			
+%R	460110	402005				Project Manager (PMP)	
+%R	460111	402005				Hybrid	
+%R	460112	402005			5.6		
+%R	460113	402005			22		
+%R	460114	402005			5		
+%R	460115	402005				Low	
+%R	460116	402005			24		
+%R	460101	402006				G2 - Senior	
+%R	460102	402006				Full-time	
+%R	460103	402006			300000		
+%R	460104	402006			2.0		
+%R	460105	402006			12.0		
+%R	460106	402006			4632000.0		
+%R	460107	402006			2193.18		
+%R	460108	402006				Hired	
+%R	460109	402006		2024-05-21 00:00			
+%R	460110	402006				Project Manager (PMP)	
+%R	460111	402006				Remote	
+%R	460112	402006			4.8		
+%R	460113	402006			22		
+%R	460114	402006			3		
+%R	460115	402006				Medium	
+%R	460116	402006			48		
+%R	460101	402007				G3 - Mid-level	
+%R	460102	402007				Full-time	
+%R	460103	402007			170000		
+%R	460104	402007			1.0		
+%R	460105	402007			12.0		
+%R	460106	402007			2454800.0		
+%R	460107	402007			1162.31		
+%R	460108	402007				Offer Accepted	
+%R	460109	402007		2027-01-18 00:00			
+%R	460110	402007				Project Manager (PMP)	
+%R	460111	402007				Hybrid	
+%R	460112	402007			4.4		
+%R	460113	402007			20		
+%R	460114	402007			5		
+%R	460115	402007				High	
+%R	460116	402007			48		
+%R	460101	402008				G4 - Junior / Support	
+%R	460102	402008				Full-time	
+%R	460103	402008			140000		
+%R	460104	402008			1.0		
+%R	460105	402008			12.0		
+%R	460106	402008			2021600.0		
+%R	460107	402008			957.2		
+%R	460108	402008				Hired	
+%R	460109	402008		2024-08-13 00:00			
+%R	460110	402008				Project Manager (PMP)	
+%R	460111	402008				Remote	
+%R	460112	402008			2.7		
+%R	460113	402008			20		
+%R	460114	402008			4		
+%R	460115	402008				Medium	
+%R	460116	402008			16		
+%R	460101	402009				G1 - Executive	
+%R	460102	402009				Full-time	
+%R	460103	402009			420000		
+%R	460104	402009			2.5		
+%R	460105	402009			12.0		
+%R	460106	402009			6694800.0		
+%R	460107	402009			3169.89		
+%R	460108	402009				Hired	
+%R	460109	402009		2023-06-16 00:00			
+%R	460110	402009				Sponsor	
+%R	460111	402009				Faisalabad (On-site)	
+%R	460112	402009			12.0		
+%R	460113	402009			24		
+%R	460114	402009			4		
+%R	460115	402009				High	
+%R	460116	402009			32		
+%R	460101	402010				G3 - Mid-level	
+%R	460102	402010				Contract	
+%R	460103	402010			200000		
+%R	460104	402010			1.0		
+%R	460105	402010			12.0		
+%R	460106	402010			2888000.0		
+%R	460107	402010			1367.42		
+%R	460108	402010				Recruiting	
+%R	460109	402010		2027-02-08 00:00			
+%R	460110	402010				Project Manager (PMP)	
+%R	460111	402010				Faisalabad (On-site)	
+%R	460112	402010			2.5		
+%R	460113	402010			20		
+%R	460114	402010			5		
+%R	460115	402010				Medium	
+%R	460116	402010			24		
+%R	460101	402011				G4 - Junior / Support	
+%R	460102	402011				Contract	
+%R	460103	402011			110000		
+%R	460104	402011			1.0		
+%R	460105	402011			12.0		
+%R	460106	402011			1588400.0		
+%R	460107	402011			752.08		
+%R	460108	402011				Hired	
+%R	460109	402011		2024-12-29 00:00			
+%R	460110	402011				Project Manager (PMP)	
+%R	460111	402011				Remote	
+%R	460112	402011			3.1		
+%R	460113	402011			22		
+%R	460114	402011			4		
+%R	460115	402011				Medium	
+%R	460116	402011			16		
+%R	460101	402012				G4 - Junior / Support	
+%R	460102	402012				Contract	
+%R	460103	402012			75000		
+%R	460104	402012			1.0		
+%R	460105	402012			12.0		
+%R	460106	402012			1083000.0		
+%R	460107	402012			512.78		
+%R	460108	402012				Hired	
+%R	460109	402012		2023-05-07 00:00			
+%R	460110	402012				Project Manager (PMP)	
+%R	460111	402012				Faisalabad (On-site)	
+%R	460112	402012			1.1		
+%R	460113	402012			20		
+%R	460114	402012			3		
+%R	460115	402012				Medium	
+%R	460116	402012			24		
+%R	460101	402013				G2 - Senior	
+%R	460102	402013				Full-time	
+%R	460103	402013			250000		
+%R	460104	402013			1.5		
+%R	460105	402013			12.0		
+%R	460106	402013			3735000.0		
+%R	460107	402013			1768.47		
+%R	460108	402013				Hired	
+%R	460109	402013		2024-08-18 00:00			
+%R	460110	402013				Project Manager (PMP)	
+%R	460111	402013				Remote	
+%R	460112	402013			3.2		
+%R	460113	402013			22		
+%R	460114	402013			3		
+%R	460115	402013				Medium	
+%R	460116	402013			32		
+%R	460201	410001	400001		4		
+%R	460202	410001	400001		1.85		
+%R	460203	410001	400001			Computer-Vision / Photogrammetry Engineer	
+%R	460204	410001	400001		384.8		
+%R	460205	410001	400001		691363.5		
+%R	460206	410001	400001		109810.58		
+%R	460207	410001	400001		82963.62		
+%R	460208	410001	400001		884137.7		
+%R	460209	410001	400001		2297.66		
+%R	460210	410001	400001			Full-time	
+%R	460211	410001	400001			Partially staffed	
+%R	460212	410001	400001		30.0		
+%R	460213	410001	400001			Yes - tool/software	
+%R	460201	410002	400001		5		
+%R	460202	410002	400001		2.2		
+%R	460203	410002	400001			Software Engineer (Python / automation)	
+%R	460204	410002	400001		457.6		
+%R	460205	410002	400001		603908.08		
+%R	460206	410002	400001		83170.31		
+%R	460207	410002	400001		72468.97		
+%R	460208	410002	400001		759547.36		
+%R	460209	410002	400001		1659.85		
+%R	460210	410002	400001			Full-time	
+%R	460211	410002	400001			Partially staffed	
+%R	460212	410002	400001		21		
+%R	460213	410002	400001			No	
+%R	460201	410003	400001		8		
+%R	460202	410003	400001		3.55		
+%R	460203	410003	400001			Project / Systems Engineer	
+%R	460204	410003	400001		681.6		
+%R	460205	410003	400001		962181.72		
+%R	460206	410003	400001		126818.17		
+%R	460207	410003	400001		115461.81		
+%R	460208	410003	400001		1204461.7		
+%R	460209	410003	400001		1767.11		
+%R	460210	410003	400001			Full-time	
+%R	460211	410003	400001			Partially staffed	
+%R	460212	410003	400001		21.0		
+%R	460213	410003	400001			No	
+%R	460201	410004	400001		9		
+%R	460202	410004	400001		3.5		
+%R	460203	410004	400001			Mechanical / Design Engineer	
+%R	460204	410004	400001		1624.0		
+%R	460205	410004	400001		1920588.41		
+%R	460206	410004	400001		220905.02		
+%R	460207	410004	400001		224011.53		
+%R	460208	410004	400001		2365504.95		
+%R	460209	410004	400001		1456.59		
+%R	460210	410004	400001			Mixed (Full-time + Contract)	
+%R	460211	410004	400001			Partially staffed	
+%R	460212	410004	400001		45.0		
+%R	460213	410004	400001			Yes - process/QMS	
+%R	460201	410005	400001		3		
+%R	460202	410005	400001		0.8		
+%R	460203	410005	400001			Quality Assurance Engineer	
+%R	460204	410005	400001		460.8		
+%R	460205	410005	400001		412363.98		
+%R	460206	410005	400001		34363.66		
+%R	460207	410005	400001		49483.68		
+%R	460208	410005	400001		496211.32		
+%R	460209	410005	400001		1076.85		
+%R	460210	410005	400001			Full-time	
+%R	460211	410005	400001			Partially staffed	
+%R	460212	410005	400001		30.0		
+%R	460213	410005	400001			Yes - tool/software	
+%R	460201	410006	400001		6		
+%R	460202	410006	400001		1.2		
+%R	460203	410006	400001			Project Manager (PMP)	
+%R	460204	410006	400001		1065.6		
+%R	460205	410006	400001		1866819.18		
+%R	460206	410006	400001		309244.48		
+%R	460207	410006	400001		224018.3		
+%R	460208	410006	400001		2400081.96		
+%R	460209	410006	400001		2252.33		
+%R	460210	410006	400001			Full-time	
+%R	460211	410006	400001			Fully staffed	
+%R	460212	410006	400001		0		
+%R	460213	410006	400001			Yes - safety induction	
+%R	460201	410007	400001		4		
+%R	460202	410007	400001		0.85		
+%R	460203	410007	400001			Procurement Officer	
+%R	460204	410007	400001		632.4		
+%R	460205	410007	400001		822205.96		
+%R	460206	410007	400001		114841.11		
+%R	460207	410007	400001		93486.3		
+%R	460208	410007	400001		1030533.37		
+%R	460209	410007	400001		1629.56		
+%R	460210	410007	400001			Mixed (Full-time + Contract)	
+%R	460211	410007	400001			Partially staffed	
+%R	460212	410007	400001		45		
+%R	460213	410007	400001			Yes - process/QMS	
+%R	460201	410008	400001		5		
+%R	460202	410008	400001		1.15		
+%R	460203	410008	400001			Technical Writer	
+%R	460204	410008	400001		239.2		
+%R	460205	410008	400001		338590.51		
+%R	460206	410008	400001		49685.55		
+%R	460207	410008	400001		40630.86		
+%R	460208	410008	400001		428906.92		
+%R	460209	410008	400001		1793.09		
+%R	460210	410008	400001			Mixed (Full-time + Contract)	
+%R	460211	410008	400001			Fully staffed	
+%R	460212	410008	400001		0		
+%R	460213	410008	400001			No	
+%R	460101	402014				G1 - Executive	
+%R	460102	402014				Full-time	
+%R	460103	402014			550000		
+%R	460104	402014			3.0		
+%R	460105	402014			12.0		
+%R	460106	402014			9042000.0		
+%R	460107	402014			4281.25		
+%R	460108	402014				Hired	
+%R	460109	402014		2024-03-04 00:00			
+%R	460110	402014				Steering Committee	
+%R	460111	402014				Faisalabad (On-site)	
+%R	460112	402014			15.0		
+%R	460113	402014			24		
+%R	460114	402014			5		
+%R	460115	402014				High	
+%R	460116	402014			48		
+%R	460101	402015				G2 - Senior	
+%R	460102	402015				Full-time	
+%R	460103	402015			250000		
+%R	460104	402015			1.5		
+%R	460105	402015			12.0		
+%R	460106	402015			3735000.0		
+%R	460107	402015			1768.47		
+%R	460108	402015				Offer Accepted	
+%R	460109	402015		2027-01-11 00:00			
+%R	460110	402015				Project / Systems Engineer	
+%R	460111	402015				Faisalabad (On-site)	
+%R	460112	402015			5.0		
+%R	460113	402015			20		
+%R	460114	402015			4		
+%R	460115	402015				High	
+%R	460116	402015			48		
+%R	460101	402016				G4 - Junior / Support	
+%R	460102	402016				Full-time	
+%R	460103	402016			120000		
+%R	460104	402016			1.0		
+%R	460105	402016			12.0		
+%R	460106	402016			1732800.0		
+%R	460107	402016			820.45		
+%R	460108	402016				Recruiting	
+%R	460109	402016		2027-02-01 00:00			
+%R	460110	402016				Mechanical / Design Engineer	
+%R	460111	402016				Faisalabad (On-site)	
+%R	460112	402016			3.0		
+%R	460113	402016			20		
+%R	460114	402016			3		
+%R	460115	402016				High	
+%R	460116	402016			32		
+%R	460101	402017				G4 - Junior / Support	
+%R	460102	402017				Full-time	
+%R	460103	402017			140000		
+%R	460104	402017			1.0		
+%R	460105	402017			12.0		
+%R	460106	402017			2021600.0		
+%R	460107	402017			957.2		
+%R	460108	402017				Hired	
+%R	460109	402017		2025-06-16 00:00			
+%R	460110	402017				Quality Assurance Engineer	
+%R	460111	402017				Faisalabad (On-site)	
+%R	460112	402017			4.0		
+%R	460113	402017			20		
+%R	460114	402017			3		
+%R	460115	402017				Low	
+%R	460116	402017			48		
+%R	460101	402018				G4 - Junior / Support	
+%R	460102	402018				Full-time	
+%R	460103	402018			130000		
+%R	460104	402018			1.0		
+%R	460105	402018			12.0		
+%R	460106	402018			1877200.0		
+%R	460107	402018			888.83		
+%R	460108	402018				Hired	
+%R	460109	402018		2025-02-10 00:00			
+%R	460110	402018				Project Manager (PMP)	
+%R	460111	402018				Hybrid	
+%R	460112	402018			4.0		
+%R	460113	402018			24		
+%R	460114	402018			5		
+%R	460115	402018				Low	
+%R	460116	402018			48		
+%R	460101	402019				G3 - Mid-level	
+%R	460102	402019				Full-time	
+%R	460103	402019			230000		
+%R	460104	402019			2.0		
+%R	460105	402019			12.0		
+%R	460106	402019			3551200.0		
+%R	460107	402019			1681.44		
+%R	460108	402019				Recruiting	
+%R	460109	402019		2027-02-15 00:00			
+%R	460110	402019				Sponsor	
+%R	460111	402019				Hybrid	
+%R	460112	402019			6.0		
+%R	460113	402019			18		
+%R	460114	402019			3		
+%R	460115	402019				Low	
+%R	460116	402019			16		
+%R	460101	402020				G2 - Senior	
+%R	460102	402020				Contract	
+%R	460103	402020			350000		
+%R	460104	402020			0.0		
+%R	460105	402020			5.0		
+%R	460106	402020			4410000.0		
+%R	460107	402020			2088.07		
+%R	460108	402020				Hired	
+%R	460109	402020		2026-09-01 00:00			
+%R	460110	402020				Project Manager (PMP)	
+%R	460111	402020				Remote	
+%R	460112	402020			10.0		
+%R	460113	402020			20		
+%R	460114	402020			4		
+%R	460115	402020				Low	
+%R	460116	402020			40		
+%R	460101	402021				G3 - Mid-level	
+%R	460102	402021				Full-time	
+%R	460103	402021			160000		
+%R	460104	402021			1.0		
+%R	460105	402021			12.0		
+%R	460106	402021			2310400.0		
+%R	460107	402021			1093.94		
+%R	460108	402021				Hired	
+%R	460109	402021		2024-11-18 00:00			
+%R	460110	402021				Risk and Compliance Officer	
+%R	460111	402021				Faisalabad (On-site)	
+%R	460112	402021			5.0		
+%R	460113	402021			22		
+%R	460114	402021			5		
+%R	460115	402021				Low	
+%R	460116	402021			48		
+%E
