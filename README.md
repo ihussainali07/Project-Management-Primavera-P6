@@ -24,15 +24,13 @@ Project-Management-Primavera-P6/
 │   ├── 05_Stakeholder_Communication_Plan_UPDATED_v2.xer
 │   ├── 06_Procurement_and_Bank_Financing_Plan_UPDATED.xer
 │   └── 07_CPM_PERT_Crashing_Network_UPDATED.xer
-└── assets/
     └── project-overview.png
 ```
-
-![AOSRS project overview](Primavera-view.png)
 
 ## Primavera P6 project exports
 
 The `.xer` files are **Primavera P6 exchange files**. They are not programs that run by themselves. Import each file into P6 as a project, then use the P6 Activities, WBS, Gantt, resource, cost, and user-defined-field views to inspect the information.
+![AOSRS project overview](Primavera-view.png)
 
 | No. | XER file / P6 project | What it contains | What to inspect in P6 |
 |---|---|---|---|
