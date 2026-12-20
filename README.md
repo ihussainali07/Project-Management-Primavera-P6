@@ -28,7 +28,7 @@ Project-Management-Primavera-P6/
     └── project-overview.png
 ```
 
-> `assets/project-overview.png` is a preview image generated from the first slide of the supplied presentation. Upload the `assets` folder along with this README so the image appears on GitHub.
+![AOSRS project overview](project-view.png)
 
 ## Primavera P6 project exports
 
