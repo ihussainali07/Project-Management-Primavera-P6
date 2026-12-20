@@ -28,7 +28,7 @@ Project-Management-Primavera-P6/
     └── project-overview.png
 ```
 
-![AOSRS project overview](project-view.png)
+![AOSRS project overview](Primavera-view.png)
 
 ## Primavera P6 project exports
 
